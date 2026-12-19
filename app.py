@@ -7,6 +7,7 @@ Run:  streamlit run app.py
 
 import os
 import sys
+import html
 import json
 import time
 import uuid
@@ -291,6 +292,31 @@ _init_session()
 init_db()
 
 # ─────────────────────────────────────────────────────────────────────────────
+# LOGIN THROTTLING (H2 FIX)
+# ─────────────────────────────────────────────────────────────────────────────
+_LOGIN_ATTEMPTS: dict = {}
+_MAX_LOGIN_ATTEMPTS = 5
+_LOCKOUT_SECONDS = 300  # 5 minutes
+
+
+def _is_login_locked(username: str) -> bool:
+    now = time.time()
+    key = username.lower()
+    attempts = [t for t in _LOGIN_ATTEMPTS.get(key, []) if now - t < _LOCKOUT_SECONDS]
+    _LOGIN_ATTEMPTS[key] = attempts
+    return len(attempts) >= _MAX_LOGIN_ATTEMPTS
+
+
+def _record_failed_login(username: str) -> None:
+    key = username.lower()
+    _LOGIN_ATTEMPTS.setdefault(key, []).append(time.time())
+
+
+def _clear_login_attempts(username: str) -> None:
+    _LOGIN_ATTEMPTS.pop(username.lower(), None)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # HELPERS
 # ─────────────────────────────────────────────────────────────────────────────
 def t(key: str) -> str:
@@ -300,14 +326,15 @@ def t(key: str) -> str:
 
 
 def _risk_badge(level: str) -> str:
+    safe_level = html.escape(str(level))
     css = {
         "CRITICAL": "badge-critical",
         "HIGH":     "badge-high",
         "MEDIUM":   "badge-medium",
         "LOW":      "badge-low",
         "SAFE":     "badge-safe",
-    }.get(level, "badge-low")
-    return f'<span class="{css}">{level}</span>'
+    }.get(str(level), "badge-low")
+    return f'<span class="{css}">{safe_level}</span>'
 
 
 def _gauge_chart(score: float, title: str) -> go.Figure:
@@ -500,32 +527,34 @@ with tab1:
         masked_text  = result.get("masked_text", "")
         redact_sum   = result.get("redaction_summary", {})
         is_injection = result.get("prompt_injection_detected", False)
-        case_ref     = result.get("case_ref", "N/A")
-        evidence_pkt = result.get("evidence_packet", "")
+        case_ref     = str(result.get("case_ref", "N/A"))
+        evidence_pkt = str(result.get("evidence_packet", ""))
         pipeline_src = result.get("pipeline_source", "rule_based")
 
         st.markdown("---")
 
-        # ── Prompt injection alert ───────────────────────────────────────
+        # ── Prompt injection alert (H4 escaped) ──────────────────────────
         if is_injection:
+            safe_detail = html.escape(str(result.get("injection_detail", "")[:80]))
             st.markdown(f"""
             <div class="danger-card">
             <strong>{t('injection_warn')}</strong><br>
             This message contains instructions attempting to hijack the AI system.
             The injection was blocked and the scan continued safely.<br>
-            <small>Detail: {result.get('injection_detail', '')[:80]}</small>
+            <small>Detail: {safe_detail}</small>
             </div>
             """, unsafe_allow_html=True)
 
-        # ── Case reference ───────────────────────────────────────────────
+        # ── Case reference (H4 escaped) ──────────────────────────────────
         st.markdown(f"""
         <div class="info-card">
-        📁 <strong>Case Reference:</strong> <code>{case_ref}</code> &nbsp;|&nbsp;
+        📁 <strong>Case Reference:</strong> <code>{html.escape(case_ref)}</code> &nbsp;|&nbsp;
         🤖 <strong>Pipeline:</strong> {'Groq LLM' if pipeline_src == 'groq_llm' else 'Rule-Based Fallback'}
         </div>
         """, unsafe_allow_html=True)
 
-        # ── Verdict banner ───────────────────────────────────────────────
+        # ── Verdict banner (H4 escaped) ──────────────────────────────────
+        safe_scam_type = html.escape(str(agent_resp.get("detected_scam_type", "N/A")))
         if hybrid_score >= 50:
             st.markdown(f"""
             <div class="danger-card" style="text-align:center; padding:20px;">
@@ -534,7 +563,7 @@ with tab1:
             </span><br>
             <span style="font-size:0.9rem;">
             Confidence: {hybrid_score:.1f}/100 &nbsp;|&nbsp;
-            Detected scam type: <strong>{agent_resp.get('detected_scam_type', 'N/A')}</strong>
+            Detected scam type: <strong>{safe_scam_type}</strong>
             </span>
             </div>
             """, unsafe_allow_html=True)
@@ -577,19 +606,20 @@ with tab1:
             agent_flags = agent_resp.get("red_flags", [])
             all_flags = list(dict.fromkeys(ml_drivers + agent_flags))  # deduplicate
             for flag in all_flags[:10]:
-                st.markdown(f"- {flag}")
+                st.markdown(f"- {html.escape(str(flag))}")
 
             # URL analysis details
             if url_analysis.get("any_suspicious"):
                 st.markdown("**🔗 URL Analysis:**")
                 for ur in url_analysis.get("url_results", []):
                     lvl = ur.get("risk_level", "SAFE")
+                    safe_url = html.escape(str(ur.get("url", ""))[:60])
                     st.markdown(
-                        f"- `{ur['url'][:60]}` → {_risk_badge(lvl)}",
+                        f"- `{safe_url}` → {_risk_badge(lvl)}",
                         unsafe_allow_html=True
                     )
                     for f in ur.get("flags", [])[:3]:
-                        st.caption(f"  &nbsp;&nbsp;{f}")
+                        st.caption(f"  &nbsp;&nbsp;{html.escape(str(f))}")
 
         with col_steps:
             st.markdown(f"**{t('containment')}**")
@@ -610,7 +640,7 @@ with tab1:
             with pii_col1:
                 st.markdown("""<div class="success-card">""", unsafe_allow_html=True)
                 for ptype, count in redact_sum.items():
-                    st.markdown(f"✅ **{ptype.upper()}**: {count} instance(s) redacted before AI processing")
+                    st.markdown(f"✅ **{html.escape(str(ptype).upper())}**: {int(count)} instance(s) redacted before AI processing")
                 st.markdown("""</div>""", unsafe_allow_html=True)
             with pii_col2:
                 st.caption("🔒 Masked message sent to AI (safe preview):")
@@ -640,7 +670,7 @@ with tab1:
         with col_prev:
             with st.expander("👁️ Preview Evidence Packet"):
                 st.markdown(
-                    f'<div class="evidence-box">{evidence_pkt[:2000]}</div>',
+                    f'<div class="evidence-box">{html.escape(evidence_pkt[:2000])}</div>',
                     unsafe_allow_html=True
                 )
 
@@ -895,10 +925,10 @@ with tab3:
         else:
             incident = get_incident_by_ref(clean_ref)
             if incident:
-                status = incident.get("status", "Open")
-                risk   = incident.get("risk_level", "N/A")
-                score  = incident.get("risk_score", 0)
-                ts     = incident.get("timestamp", "")
+                status = str(incident.get("status", "Open"))
+                risk   = str(incident.get("risk_level", "N/A"))
+                score  = float(incident.get("risk_score", 0))
+                ts     = str(incident.get("timestamp", ""))
 
                 status_color = {
                     "Open": "#E74C3C",
@@ -907,24 +937,35 @@ with tab3:
                     "Resolved": "#27AE60",
                 }.get(status, "#555")
 
+                safe_ref = html.escape(clean_ref)
+                safe_status = html.escape(status)
+                safe_scam = html.escape(str(incident.get("scam_type", "N/A")))
+                safe_ts = html.escape(ts[:19].replace("T", " "))
+                safe_lang = html.escape(str(incident.get("language", "N/A")))
+                raw_notes = incident.get("reviewer_notes", "")
+                notes_html = (
+                    f"<br><strong>Reviewer Notes:</strong> {html.escape(str(raw_notes))}"
+                    if raw_notes else ""
+                )
+
                 st.markdown(f"""
                 <div style="background:#F4F6F8; border-radius:10px; padding:20px; margin-top:10px;">
-                  <h3>📁 Case: <code>{clean_ref}</code></h3>
+                  <h3>📁 Case: <code>{safe_ref}</code></h3>
                   <table style="width:100%; font-size:1rem;">
                     <tr><td><strong>Status</strong></td>
-                        <td><span style="color:{status_color}; font-weight:700;">{status}</span></td></tr>
+                        <td><span style="color:{status_color}; font-weight:700;">{safe_status}</span></td></tr>
                     <tr><td><strong>Risk Level</strong></td>
                         <td>{_risk_badge(risk)}</td></tr>
                     <tr><td><strong>Risk Score</strong></td>
                         <td>{score:.1f}/100</td></tr>
                     <tr><td><strong>Scam Type</strong></td>
-                        <td>{incident.get('scam_type', 'N/A')}</td></tr>
+                        <td>{safe_scam}</td></tr>
                     <tr><td><strong>Reported At</strong></td>
-                        <td>{ts[:19].replace('T',' ')} UTC</td></tr>
+                        <td>{safe_ts} UTC</td></tr>
                     <tr><td><strong>Language</strong></td>
-                        <td>{incident.get('language', 'N/A')}</td></tr>
+                        <td>{safe_lang}</td></tr>
                   </table>
-                  {"<br><strong>Reviewer Notes:</strong> " + incident.get('reviewer_notes', '') if incident.get('reviewer_notes') else ''}
+                  {notes_html}
                 </div>
                 """, unsafe_allow_html=True)
 
@@ -950,19 +991,14 @@ with tab3:
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# TAB 4 — ADMIN / SECURITY REVIEWER PORTAL
+# TAB 4 — ADMIN / SECURITY REVIEWER PORTAL (H2 FIXED)
 # ═══════════════════════════════════════════════════════════════════════════
 with tab4:
 
     # ── Authentication gate ───────────────────────────────────────────────
     if not st.session_state.admin_authenticated:
         st.subheader("🔐 Reviewer Login")
-        st.markdown("""
-        <div class="warn-card">
-        <strong>Demo credentials (documented — replace in production):</strong><br>
-        Username: <code>reviewer</code> &nbsp; Password: <code>Admin@Fraud2026</code>
-        </div>
-        """, unsafe_allow_html=True)
+        st.caption("Authorized administrators only. Contact the team lead for access.")
 
         with st.form("login_form"):
             admin_user = st.text_input("Username", max_chars=50)
@@ -970,17 +1006,32 @@ with tab4:
             login_btn  = st.form_submit_button("🔑 Login", type="primary")
 
         if login_btn:
-            user = authenticate_user(
-                sanitize_input(admin_user, max_len=50),
-                admin_pass,  # don't sanitize password — PBKDF2 handles it
-            )
-            if user:
-                st.session_state.admin_authenticated = True
-                st.session_state.admin_user = user
-                st.success(f"✅ Welcome, **{user['username']}** ({user['role']})")
-                st.rerun()
+            clean_user = sanitize_input(admin_user.strip(), max_len=50)
+            if _is_login_locked(clean_user):
+                st.error("⏳ Too many failed attempts. Please wait 5 minutes before trying again.")
             else:
-                st.error("❌ Invalid credentials. Please try again.")
+                user = authenticate_user(
+                    clean_user,
+                    admin_pass,  # don't sanitize password — PBKDF2 handles it
+                )
+                if user and user.get("role") == "admin":
+                    _clear_login_attempts(clean_user)
+                    st.session_state.admin_authenticated = True
+                    st.session_state.admin_user = user
+                    st.success(f"✅ Welcome, **{html.escape(user['username'])}** (admin)")
+                    st.rerun()
+                elif user:
+                    _record_failed_login(clean_user)
+                    st.error("🚫 Access denied. Admin privileges are required for this portal.")
+                else:
+                    _record_failed_login(clean_user)
+                    st.error("❌ Invalid credentials. Please try again.")
+
+    elif (st.session_state.admin_user or {}).get("role") != "admin":
+        st.session_state.admin_authenticated = False
+        st.session_state.admin_user = None
+        st.error("🚫 Admin role required. Please log in with an administrator account.")
+        st.rerun()
 
     else:
         # ── Authenticated Admin UI ────────────────────────────────────────
@@ -988,8 +1039,8 @@ with tab4:
         col_welcome, col_logout = st.columns([8, 1])
         with col_welcome:
             st.markdown(
-                f"### 🔐 Admin Portal — Welcome, **{admin_user_info.get('username','reviewer')}** "
-                f"({admin_user_info.get('role','admin')})"
+                f"### 🔐 Admin Portal — Welcome, **{html.escape(str(admin_user_info.get('username','reviewer')))}** "
+                f"({html.escape(str(admin_user_info.get('role','admin')))})"
             )
         with col_logout:
             if st.button("🚪 Logout"):
@@ -1006,8 +1057,8 @@ with tab4:
             with col:
                 st.markdown(f"""
                 <div class="kpi-card">
-                  <div class="kpi-number">{number}</div>
-                  <div class="kpi-label">{label}</div>
+                  <div class="kpi-number">{html.escape(str(number))}</div>
+                  <div class="kpi-label">{html.escape(str(label))}</div>
                 </div>
                 """, unsafe_allow_html=True)
 
@@ -1041,7 +1092,6 @@ with tab4:
             if not incidents:
                 st.info("No incidents recorded yet. Run a scan from the Fraud Scanner tab.")
             else:
-                # Build DataFrame
                 df = pd.DataFrame(incidents)
                 display_cols = ["case_ref", "timestamp", "risk_level", "risk_score",
                                 "scam_type", "url_risk_score", "prompt_injection_flag",
@@ -1106,7 +1156,7 @@ with tab4:
                     "Run `python ml/train_model.py` to generate them."
                 )
                 if st.button("🚀 Train Models Now", type="primary"):
-                    with st.spinner("Training 4 models… this takes ~30 seconds…"):
+                    with st.spinner("Training 6 models with leak-free 5x5 CV…"):
                         import subprocess
                         result_train = subprocess.run(
                             [sys.executable, str(BASE_DIR / "ml" / "train_model.py")],
@@ -1134,12 +1184,13 @@ with tab4:
                     for mname, mvals in models_data.items():
                         metric_rows.append({
                             "Model": mname,
-                            "Accuracy":  mvals.get("accuracy", 0),
-                            "Precision": mvals.get("precision", 0),
-                            "Recall":    mvals.get("recall", 0),
-                            "F1-Score":  mvals.get("f1_score", 0),
-                            "ROC-AUC":   mvals.get("roc_auc", 0),
+                            "Accuracy":    mvals.get("accuracy", 0),
+                            "Precision":   mvals.get("precision", 0),
+                            "Recall":      mvals.get("recall", 0),
+                            "F1-Score":    mvals.get("f1_score", 0),
+                            "ROC-AUC":     mvals.get("roc_auc", 0),
                             "CV F1 (mean)": mvals.get("cv_f1_mean", 0),
+                            "CV AUC (mean)": mvals.get("cv_auc_mean", 0),
                         })
                     df_metrics = pd.DataFrame(metric_rows).set_index("Model")
                     st.dataframe(
@@ -1164,23 +1215,21 @@ with tab4:
 
         # ── Audit Log Viewer ──────────────────────────────────────────────
         with a_tab3:
-            st.markdown("#### 🔗 SHA-256 Hash-Chained Audit Log")
+            st.markdown("#### 🔗 HMAC-SHA256 Hash-Chained Audit Log")
 
-            # Verify chain button
-            if st.button("🔐 Verify SHA-256 Chain Integrity", type="primary"):
+            if st.button("🔐 Verify Audit Chain Integrity", type="primary"):
                 is_valid, fail_id, msg = verify_audit_chain()
                 if is_valid:
                     st.markdown(
-                        f'<div class="success-card"><strong>{msg}</strong></div>',
+                        f'<div class="success-card"><strong>{html.escape(str(msg))}</strong></div>',
                         unsafe_allow_html=True
                     )
                 else:
                     st.markdown(
-                        f'<div class="danger-card">❌ <strong>CHAIN INTEGRITY FAILURE</strong><br>{msg}</div>',
+                        f'<div class="danger-card">❌ <strong>CHAIN INTEGRITY FAILURE</strong><br>{html.escape(str(msg))}</div>',
                         unsafe_allow_html=True
                     )
 
-            # Audit log table
             audit_rows = get_audit_logs(limit=200)
             if audit_rows:
                 df_audit = pd.DataFrame(audit_rows)

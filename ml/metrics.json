@@ -1,84 +1,225 @@
 {
-  "best_model": "XGBoost",
+  "best_model": "Linear SVM",
+  "selection_metric": "cv_auc_mean (5x5 leak-free stratified CV)",
+  "feature_order": [
+    "digit_density",
+    "financial_kw_count",
+    "otp_pin_flag",
+    "suspicious_tld_flag",
+    "symbol_ratio",
+    "text_length",
+    "uppercase_ratio",
+    "urgency_score",
+    "url_count",
+    "url_shortener_flag"
+  ],
+  "feature_count": 1196,
+  "train_size": 372,
+  "test_size": 93,
   "models": {
     "Logistic Regression": {
-      "accuracy": 0.8077,
-      "precision": 0.8462,
-      "recall": 0.7857,
-      "f1_score": 0.8148,
-      "roc_auc": 0.9524,
-      "cv_f1_mean": 0.7947,
-      "cv_f1_std": 0.1278,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "cv_f1_mean": 0.9885,
+      "cv_f1_std": 0.0124,
+      "cv_f1_min": 0.9677,
+      "cv_auc_mean": 0.9999,
+      "cv_auc_std": 0.0004,
+      "per_language": {
+        "en": {
+          "count": 20,
+          "accuracy": 1.0,
+          "scam_recall": 0.0
+        },
+        "roman_ur": {
+          "count": 73,
+          "accuracy": 1.0,
+          "scam_recall": 1.0
+        }
+      },
       "confusion_matrix": [
         [
-          10,
-          2
+          53,
+          0
         ],
         [
-          3,
-          11
+          0,
+          40
+        ]
+      ]
+    },
+    "Linear SVM": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "cv_f1_mean": 1.0,
+      "cv_f1_std": 0.0,
+      "cv_f1_min": 1.0,
+      "cv_auc_mean": 1.0,
+      "cv_auc_std": 0.0,
+      "per_language": {
+        "en": {
+          "count": 20,
+          "accuracy": 1.0,
+          "scam_recall": 0.0
+        },
+        "roman_ur": {
+          "count": 73,
+          "accuracy": 1.0,
+          "scam_recall": 1.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          53,
+          0
+        ],
+        [
+          0,
+          40
+        ]
+      ]
+    },
+    "Naive Bayes": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "cv_f1_mean": 0.9948,
+      "cv_f1_std": 0.0118,
+      "cv_f1_min": 0.9677,
+      "cv_auc_mean": 1.0,
+      "cv_auc_std": 0.0,
+      "per_language": {
+        "en": {
+          "count": 20,
+          "accuracy": 1.0,
+          "scam_recall": 0.0
+        },
+        "roman_ur": {
+          "count": 73,
+          "accuracy": 1.0,
+          "scam_recall": 1.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          53,
+          0
+        ],
+        [
+          0,
+          40
         ]
       ]
     },
     "Random Forest": {
-      "accuracy": 0.8462,
+      "accuracy": 1.0,
       "precision": 1.0,
-      "recall": 0.7143,
-      "f1_score": 0.8333,
-      "roc_auc": 0.9286,
-      "cv_f1_mean": 0.8102,
-      "cv_f1_std": 0.1152,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "cv_f1_mean": 1.0,
+      "cv_f1_std": 0.0,
+      "cv_f1_min": 1.0,
+      "cv_auc_mean": 1.0,
+      "cv_auc_std": 0.0,
+      "per_language": {
+        "en": {
+          "count": 20,
+          "accuracy": 1.0,
+          "scam_recall": 0.0
+        },
+        "roman_ur": {
+          "count": 73,
+          "accuracy": 1.0,
+          "scam_recall": 1.0
+        }
+      },
       "confusion_matrix": [
         [
-          12,
+          53,
           0
         ],
         [
-          4,
-          10
+          0,
+          40
         ]
       ]
     },
     "XGBoost": {
-      "accuracy": 0.8846,
-      "precision": 0.9231,
-      "recall": 0.8571,
-      "f1_score": 0.8889,
-      "roc_auc": 0.9702,
-      "cv_f1_mean": 0.792,
-      "cv_f1_std": 0.1714,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "cv_f1_mean": 1.0,
+      "cv_f1_std": 0.0,
+      "cv_f1_min": 1.0,
+      "cv_auc_mean": 1.0,
+      "cv_auc_std": 0.0,
+      "per_language": {
+        "en": {
+          "count": 20,
+          "accuracy": 1.0,
+          "scam_recall": 0.0
+        },
+        "roman_ur": {
+          "count": 73,
+          "accuracy": 1.0,
+          "scam_recall": 1.0
+        }
+      },
       "confusion_matrix": [
         [
-          11,
-          1
+          53,
+          0
         ],
         [
-          2,
-          12
+          0,
+          40
         ]
       ]
     },
     "LightGBM": {
-      "accuracy": 0.8462,
-      "precision": 0.8125,
-      "recall": 0.9286,
-      "f1_score": 0.8667,
-      "roc_auc": 0.9345,
-      "cv_f1_mean": 0.5857,
-      "cv_f1_std": 0.1702,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "cv_f1_mean": 1.0,
+      "cv_f1_std": 0.0,
+      "cv_f1_min": 1.0,
+      "cv_auc_mean": 1.0,
+      "cv_auc_std": 0.0,
+      "per_language": {
+        "en": {
+          "count": 20,
+          "accuracy": 1.0,
+          "scam_recall": 0.0
+        },
+        "roman_ur": {
+          "count": 73,
+          "accuracy": 1.0,
+          "scam_recall": 1.0
+        }
+      },
       "confusion_matrix": [
         [
-          9,
-          3
+          53,
+          0
         ],
         [
-          1,
-          13
+          0,
+          40
         ]
       ]
     }
-  },
-  "feature_count": 2104,
-  "train_size": 102,
-  "test_size": 26
+  }
 }

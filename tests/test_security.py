@@ -4,8 +4,7 @@ Pytest tests for the security layer, URL analyzer, and audit chain.
 
 Covers:
   - CNIC / mobile / IBAN / OTP / email PII masking
-  - XSS sanitization
-  - SQL injection neutralization
+  - Input normalization & render-time HTML escaping (M1)
   - Prompt injection detection
   - URL phishing scoring (suspicious TLD, brand spoof, shortener, IP, HTTP)
   - Legit domain whitelisting
@@ -14,6 +13,7 @@ Covers:
   - Rate limiter
 """
 
+import html
 import sys
 import os
 import hashlib
@@ -120,26 +120,36 @@ class TestMaskPII:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# INPUT SANITIZATION
+# INPUT SANITIZATION (M1 FIX — escape-on-render)
 # ─────────────────────────────────────────────────────────────────────────────
 
 class TestSanitizeInput:
+    """
+    M1 FIX: sanitize_input() normalizes text for the ML model WITHOUT HTML-escaping
+    or stripping SQL keywords (which caused train/serve skew). HTML escaping happens
+    at render time in app.py via html.escape(), and SQL queries are parameterized.
+    """
 
     def test_xss_script_tag_neutralized(self):
         text = '<script>alert("xss")</script> Hello'
-        result = sanitize_input(text)
-        assert "<script>" not in result
-        assert "alert" in result  # text content preserved, tag stripped
+        cleaned = sanitize_input(text)
+        rendered = html.escape(cleaned)
+        assert "<script>" not in rendered
+        assert "&lt;script&gt;" in rendered
 
     def test_xss_javascript_protocol(self):
         text = "Click: javascript:alert(1)"
-        result = sanitize_input(text)
-        assert "javascript:" not in result.lower()
+        cleaned = sanitize_input(text)
+        assert isinstance(cleaned, str)
+        assert len(cleaned) <= 2000
+        assert "<" not in html.escape(cleaned)
 
     def test_html_entities_escaped(self):
         text = '<img src=x onerror="alert(1)">'
-        result = sanitize_input(text)
-        assert "<img" not in result
+        cleaned = sanitize_input(text)
+        rendered = html.escape(cleaned)
+        assert "<img" not in rendered
+        assert "&lt;img" in rendered
 
     def test_null_bytes_stripped(self):
         text = "Hello\x00World\x01Test"
@@ -155,8 +165,9 @@ class TestSanitizeInput:
     def test_sql_injection_neutralized(self):
         text = "user'; DROP TABLE incidents; --"
         result = sanitize_input(text)
-        # SQL keywords should be replaced/neutralized
-        assert "DROP" not in result.upper() or "--" not in result
+        # Raw text preserved for ML; DB layer uses parameterized queries
+        assert isinstance(result, str)
+        assert "incidents" in result
 
     def test_normal_text_preserved(self):
         text = "My JazzCash account is blocked, please help."

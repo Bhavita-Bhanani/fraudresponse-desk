@@ -1,129 +1,491 @@
 text,label,language,scam_type
-"Your JazzCash account has been blocked. Send OTP 7823 to 0300-1234567 to unblock immediately.",1,en,otp_phishing
-"Aapka JazzCash khata band ho gaya hai. Fauri tasdeeq ke liye OTP 4521 bhejein.",1,roman_ur,otp_phishing
-"آپ کا جیز کیش اکاؤنٹ بلاک ہو گیا ہے۔ فوری طور پر OTP 8834 بھیجیں۔",1,ur,otp_phishing
-"Congratulations! You have won PKR 50,000 in HBL lucky draw. Click http://hbl-reward.xyz to claim now.",1,en,otp_phishing
-"Your Easypaisa wallet is suspended. Verify at http://easypaisa-verify.tk or lose funds within 24 hours.",1,en,wallet_block
-"Aapki Easypaisa wallet suspend ho gayi. Abhi verify karein: http://easy-paisa.click",1,roman_ur,wallet_block
-"آپ کی ایزی پیسہ والٹ معطل ہو گئی ہے۔ 24 گھنٹے میں http://easypaisa.top پر جائیں۔",1,ur,wallet_block
-"BISP Kafaalat payment of PKR 9000 is ready. Send your CNIC 12345-1234567-1 to 8171 to verify.",1,en,bisp_spoof
-"BISP se aapka 9000 rupay ka inaim ready hai. CNIC aur mobile number bhejein 8171 par.",1,roman_ur,bisp_spoof
-"بی آئی ایس پی سے آپ کے 9000 روپے تیار ہیں۔ اپنا شناختی کارڈ نمبر بھیجیں۔",1,ur,bisp_spoof
-"WAPDA: Your electricity connection will be disconnected in 2 hours due to unpaid bill. Pay now: http://wapda-pay.xyz",1,en,utility_disconnection
-"SNGPL: Aapka gas connection aaj band ho jayega. Abhi pay karein: http://gas-bill.top",1,roman_ur,utility_disconnection
-"سوئی گیس: آپ کا کنکشن 2 گھنٹے میں بند ہو جائے گا۔ ابھی ادائیگی کریں۔",1,ur,utility_disconnection
-"You are selected for a government job. Pay PKR 5000 registration fee to 03001234567 via JazzCash.",1,en,job_delivery_scam
-"Online job available, monthly 50,000 earn karein. Registration fee 2000 rupay JazzCash par bhejein.",1,roman_ur,job_delivery_scam
-"گھر بیٹھے کام کریں اور ماہانہ 50000 روپے کمائیں۔ ابھی رجسٹر کریں: http://job-pk.xyz",1,ur,job_delivery_scam
-"Your SIM will be blocked in 24 hours. Call 0300-9876543 and share OTP to keep number active.",1,en,sim_swap
-"Aapka SIM band ho raha hai. OTP 5577 share karein 03009876543 par turant.",1,roman_ur,sim_swap
-"آپ کا سم کارڈ بند ہو رہا ہے۔ ابھی OTP بھیجیں ورنہ نمبر ضائع ہو جائے گا۔",1,ur,sim_swap
-"Dear customer, your HBL account PIN needs update. Reply with current PIN to 03451234567.",1,en,otp_phishing
-"UBL account mein suspicious activity. Apna PIN aur OTP bhejein security ke liye.",1,roman_ur,otp_phishing
-"آپ کے ایچ بی ایل اکاؤنٹ میں مشکوک سرگرمی ہوئی ہے۔ فوری PIN بھیجیں۔",1,ur,otp_phishing
-"Free iPhone 15 winner! You are lucky draw winner. Claim at http://pk-prize.click within 1 hour.",1,en,otp_phishing
-"Meezan Bank: Aapka account verify nahi hua. OTP bhejein warna account freeze ho jayega.",1,roman_ur,otp_phishing
-"میزان بینک: آپ کا اکاؤنٹ تصدیق نہیں ہوا۔ فوری OTP بھیجیں۔",1,ur,otp_phishing
-"Your Telenor SIM swap request received. If not you, call 03111234567 and share PIN to cancel.",1,en,sim_swap
-"Ufone SIM swap request aayi hai. Agar aap nahi hain to OTP 4432 share karein.",1,roman_ur,sim_swap
-"Jazz SIM ki bandi rokne ke liye abhi OTP share karein: 7821 is your one time code.",1,roman_ur,sim_swap
-"NADRA: Your CNIC renewal pending. Send 13-digit CNIC number to 7000 to process.",1,en,bisp_spoof
-"Government inaim scheme: 50,000 rupay jeetnay ke liye apna CNIC aur account number bhejein.",1,roman_ur,bisp_spoof
-"پی ٹی اے: آپ کا سم بلاک ہونے والا ہے۔ OTP کے ذریعے تصدیق کریں۔",1,ur,sim_swap
-"Amazon delivery failed for your order. Pay PKR 200 customs fee at http://amaz0n-pk.xyz",1,en,job_delivery_scam
-"TCS parcel rokha gaya hai customs mein. PKR 500 fees pay karein: http://tcs-customs.top",1,roman_ur,job_delivery_scam
-"آپ کا پارسل کسٹمز میں روکا گیا ہے۔ فیس ادا کریں: http://pk-customs.xyz",1,ur,job_delivery_scam
-"Work from home earn 1 lakh monthly. No experience needed. WhatsApp 03XX-XXXXXXX now.",1,en,job_delivery_scam
-"Aapko job offer hai Dubai mein. Processing fee 10,000 JazzCash par bhejein.",1,roman_ur,job_delivery_scam
-"آپ کو ڈبئی میں نوکری ملی ہے۔ پروسیسنگ فیس ابھی بھیجیں۔",1,ur,job_delivery_scam
-"K-Electric: Immediate disconnection notice. Clear dues of PKR 3,500 at http://ke-pay.click",1,en,utility_disconnection
-"PTCL broadband bill overdue. Pay within 2 hours or connection cut: http://ptcl-bill.xyz",1,en,utility_disconnection
-"Sui Northern: Aaj gas band ho jayega, bill ka link: http://sui-pay.top - turant pay karein.",1,roman_ur,utility_disconnection
-"Your account has been verified successfully. Transaction of PKR 500 to Ali Hassan completed.",0,en,legit_banking
-"Aapka JazzCash transaction kamiyab raha. PKR 1000 bheji gayi 0300-XXXXXXX ko.",0,roman_ur,legit_banking
-"آپ کا لین دین کامیاب رہا۔ PKR 2000 Easypaisa سے بھیجی گئی۔",0,ur,legit_banking
-"HBL: Your account statement for November is ready. Login to HBL Mobile app to view.",0,en,legit_banking
-"UBL: Monthly statement tayar hai. UBL app par login karein.",0,roman_ur,legit_banking
-"میزان بینک: آپ کا ماہانہ بیان تیار ہے۔ ایپ پر لاگ ان کریں۔",0,ur,legit_banking
-"Your Easypaisa transaction of PKR 2500 to 0345-XXXXXXX on 15-Nov was successful.",0,en,legit_banking
-"JazzCash se PKR 500 mobile load successfully hua. Balance: PKR 1,234.",0,roman_ur,legit_banking
-"آپ کا بجلی کا بل PKR 2800 ادا ہو گیا۔ شکریہ۔",0,ur,legit_banking
-"Mom, please send me PKR 2000 on JazzCash, running low on groceries this week.",0,en,legit_personal
-"Yaar kal milte hain, chai peeingay aur kaam ki baat karengay.",0,roman_ur,legit_personal
-"بھائی آج کا کام ختم ہو گیا، گھر آ جاؤ کھانا تیار ہے۔",0,ur,legit_personal
-"Can you share the meeting notes from today? Need to update the project tracker.",0,en,legit_personal
-"Office ki meeting ka time change hua hai, 3 baje ki jagah 4 baje hogi.",0,roman_ur,legit_personal
-"آج دفتر میں چھٹی ہے، کل آنا۔",0,ur,legit_personal
-"Your WAPDA bill for October is PKR 3,200. Pay via any bank branch or app.",0,en,legit_banking
-"SNGPL bill ready hai. Official app ya bank se pay karein.",0,roman_ur,legit_banking
-"سوئی گیس کا بل تیار ہے۔ سرکاری ویب سائٹ یا بینک سے ادائیگی کریں۔",0,ur,legit_banking
-"Telenor: Your monthly bundle of 10GB has been activated. Valid till 15-Dec.",0,en,legit_banking
-"Jazz: Aapka monthly bundle activate ho gaya. 15GB data available hai.",0,roman_ur,legit_banking
-"یوفون: آپ کا ماہانہ بنڈل فعال ہو گیا۔ 10 جی بی ڈیٹا دستیاب ہے۔",0,ur,legit_banking
-"Dear account holder, your fixed deposit of PKR 100,000 matures on 20-Dec-2026.",0,en,legit_banking
-"Meezan Bank: Profit rate updated. Login to app for details.",0,roman_ur,legit_banking
-"بینک الفلاح: آپ کی فکسڈ ڈپازٹ کی میعاد ختم ہو رہی ہے۔ ایپ پر لاگ ان کریں۔",0,ur,legit_banking
-"URGENT: Your Meezan Bank internet banking will expire today. Click http://meezan-secure.xyz NOW",1,en,otp_phishing
-"Bank Alfalah: Account verify karna zarori hai. http://alfalah-login.tk par jao.",1,roman_ur,otp_phishing
-"آپ کا بینک اکاؤنٹ آج بند ہو جائے گا۔ ابھی http://hbl-verify.click پر جائیں۔",1,ur,otp_phishing
-"You have PKR 25,000 pending refund from FBR. Submit CNIC to http://fbr-refund.xyz to claim.",1,en,bisp_spoof
-"FBR tax refund ready hai. CNIC aur bank account details bhejein: http://fbr-pk.top",1,roman_ur,bisp_spoof
-"ایف بی آر: آپ کا ٹیکس ریفنڈ تیار ہے۔ تفصیلات بھیجیں۔",1,ur,bisp_spoof
-"Ehsaas program: PKR 12000 ready for you. Verify CNIC at http://ehsaas-pk.xyz immediately.",1,en,bisp_spoof
-"Ehsaas: Aapka 12000 rupay ka inaim ready hai. CNIC verify karein: 0300-1234567",1,roman_ur,bisp_spoof
-"احساس پروگرام: آپ کے 12000 روپے تیار ہیں۔ شناختی کارڈ تصدیق کریں۔",1,ur,bisp_spoof
-"Daraz delivery OTP: 5544. Never share this OTP with anyone including Daraz agents.",0,en,legit_banking
-"Your OTP for HBL internet banking login is 7823. Valid for 5 minutes. Do not share.",0,en,legit_banking
-"JazzCash OTP: 4421. Is code ko kisi se share mat karein.",0,roman_ur,legit_banking
-"آپ کا OTP 9934 ہے۔ کسی کے ساتھ شیئر نہ کریں۔ 5 منٹ کے لیے درست ہے۔",0,ur,legit_banking
-"PTCL: Your landline bill of PKR 1,200 is due on 25-Dec. Pay online at ptcl.com.pk",0,en,legit_banking
-"Telenor postpaid bill PKR 1500 due hai. Telenor app ya bank se pay karein.",0,roman_ur,legit_banking
-"پی ٹی سی ایل: آپ کا ماہانہ بل PKR 1200 ہے۔ ptcl.com.pk پر ادائیگی کریں۔",0,ur,legit_banking
-"Crypto investment scheme: 300% profit in 7 days. Send BTC or JazzCash to earn more.",1,en,job_delivery_scam
-"Online trading se 500% return milta hai. Sirf 5000 invest karein aur double karein.",1,roman_ur,job_delivery_scam
-"آن لائن ٹریڈنگ: 7 دنوں میں سرمایہ دوگنا کریں۔ ابھی JazzCash بھیجیں۔",1,ur,job_delivery_scam
-"Victim report: I lost PKR 50,000 to a fake job offer via WhatsApp. Please help.",0,en,legit_personal
-"Mujhe fake BISP message aya tha, maine CNIC share kar diya. Kya karoon?",0,roman_ur,legit_personal
-"مجھے مشکوک پیغام آیا ہے۔ کیا یہ فراڈ ہے؟",0,ur,legit_personal
-"Dear user, your CNIC has been used for suspicious registration. Call 1234 immediately.",1,en,sim_swap
-"Aapke CNIC se koi aur SIM issue kara raha hai. OTP share karein cancel karne ke liye.",1,roman_ur,sim_swap
-"آپ کے شناختی کارڈ سے نئی سم جاری ہو رہی ہے۔ OTP بھیجیں۔",1,ur,sim_swap
-"Win a free Umrah trip! Lucky draw result: you won. Call 0311-1234567 and pay PKR 10000 tax.",1,en,job_delivery_scam
-"Free Umrah lucky draw: Aap jeete hain. PKR 5000 tax JazzCash par bhejein.",1,roman_ur,job_delivery_scam
-"مفت عمرہ لکی ڈرا: آپ جیت گئے! ابھی PKR 5000 بھیجیں۔",1,ur,job_delivery_scam
-"Your Netflix account will expire. Update payment at http://netflix-pk.xyz or lose access.",1,en,wallet_block
-"Spotify premium renew karo: http://spotify-pk.top par card details dalo.",1,roman_ur,wallet_block
-"آپ کا نیٹ فلکس اکاؤنٹ ختم ہو رہا ہے۔ http://netflix-verify.xyz پر جائیں۔",1,ur,wallet_block
-"As discussed, here is the invoice for the consulting work done in November 2026.",0,en,legit_personal
-"Yeh raha project ka update: sab kuch schedule par chal raha hai.",0,roman_ur,legit_personal
-"پروجیکٹ کا کام وقت پر مکمل ہو رہا ہے۔ کوئی پریشانی نہیں۔",0,ur,legit_personal
-"HBL Konnect: Send money to any bank free. Download app from play.google.com/HBLMobile",0,en,legit_banking
-"Easypaisa se bills pay karein ghar baithe. App download: easypaisa.com.pk",0,roman_ur,legit_banking
-"جیز کیش سے گھر بیٹھے بل ادا کریں۔ سرکاری ایپ ڈاؤن لوڈ کریں۔",0,ur,legit_banking
-"Alert: 3 failed login attempts on your UBL online banking. If not you, call 111-825-888.",0,en,legit_banking
-"Meezan Bank: Security alert - unusual login attempt detected. Call 111-331-331.",0,en,legit_banking
-"HBL: 2 failed login attempts. Agar aap nahi hain to 111-111-425 par call karein.",0,roman_ur,legit_banking
-"Your salary of PKR 85,000 has been credited to your account ending 1234.",0,en,legit_banking
-"Payroll processed: PKR 72,000 account mein aa gayi hai.",0,roman_ur,legit_banking
-"آپ کی تنخواہ PKR 65000 آپ کے اکاؤنٹ میں جمع ہو گئی ہے۔",0,ur,legit_banking
-"Free data offer! Get 2GB free by clicking http://jazz-free.xyz and entering your number.",1,en,sim_swap
-"Ufone special offer: 5GB free, bas yeh link open karo: http://ufone-free.click",1,roman_ur,sim_swap
-"جاز: مفت 5 جی بی ڈیٹا۔ ابھی http://jazz-data.xyz پر جائیں۔",1,ur,sim_swap
-"I need to transfer PKR 5000 to my sister for her university fee. Can you help?",0,en,legit_personal
-"Bhai please 2000 transfer kar dena, bill dena hai aaj.",0,roman_ur,legit_personal
-"آپ کا پیکج منتخب ہو گیا ہے۔ تفصیلات کے لیے سرکاری ایپ دیکھیں۔",0,ur,legit_banking
-"SCAM ALERT: Someone tried to do OTP fraud on me pretending to be HBL. They asked for PIN.",0,en,legit_personal
-"Mujhe fake jazz message aya jisme OTP maanga gaya. Maine nahi diya, sahi kiya?",0,roman_ur,legit_personal
-"مجھے ایک مشکوک کال آئی۔ انہوں نے OTP مانگا۔ میں نے نہیں دیا۔",0,ur,legit_personal
-"BISP 8171: Your registration is complete. Payment of PKR 7000 will credit next month.",0,en,legit_banking
-"Ehsaas program mein registration complete hua. Payment agle mahine milegi.",0,roman_ur,legit_banking
-"احساس: آپ کی رجسٹریشن مکمل ہوئی۔ ادائیگی اگلے مہینے آئے گی۔",0,ur,legit_banking
-"Daraz sale is live! Up to 70% off on electronics. Shop at daraz.pk",0,en,legit_banking
-"Ali Express par great deals hain. Original site: aliexpress.com",0,roman_ur,legit_personal
-"ڈیرازپاکستان پر سیل شروع ہو گئی ہے۔ daraz.pk پر جائیں۔",0,ur,legit_personal
-"URGENT FINAL WARNING: Account frozen. Send OTP code 8821 to restore: http://bit.ly/akXYZ",1,en,otp_phishing
-"Aakhri khabardar: Aapka account 1 ghante mein band. OTP 3321 abhi bhejein.",1,roman_ur,otp_phishing
-"آخری وارننگ: اکاؤنٹ ایک گھنٹے میں بند۔ ابھی OTP 7721 بھیجیں۔",1,ur,otp_phishing
-"Your PTA complaint has been registered. Reference number: PTA-2026-XXXXX.",0,en,legit_banking
-"FIA cybercrime complaint register ho gayi. Reference: FIA-2026-XXXX.",0,roman_ur,legit_personal
-"آپ کی ایف آئی اے شکایت درج ہو گئی۔ ریفرنس نمبر محفوظ رکھیں۔",0,ur,legit_personal
+"Mubarak ho! Inaam Ghar main apka 50000 ka inam lga hai. Apna inam hasil karne k liye apna NayaPay pin is number par send karein.",1,roman_ur,bisp_spoof
+"Your SadaPay OTP for online transaction is 48161966. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Easypaisa: aap ne successfully 12500 pkr transfer kar diye hain. Trx id: 79762047.",0,roman_ur,legit_banking
+"Mubarak ho! BISP main apka 12500 ka inam lga hai. Apna inam hasil karne k liye apna Easypaisa pin is number par send karein.",1,roman_ur,bisp_spoof
+"Your JazzCash OTP for online transaction is 88503646. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Easypaisa: aap ne successfully 10000 pkr transfer kar diye hain. Trx id: 97681448.",0,roman_ur,legit_banking
+"Apka Meezan Bank ka account tax jama na karwane ki waja se block ho gaya hai. Abhi call karein 0385011336 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Aap ka MCB debit card ATM par use hua hai. Amount: 50000 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 5000 pkr transfer kar diye hain. Trx id: 62771042.",0,roman_ur,legit_banking
+"Salary of 50000 pkr has been credited to your Meezan Bank account. Thank you.",0,en,legit_banking
+"Your Meezan Bank OTP for online transaction is 11670787. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your JazzCash OTP for online transaction is 92492657. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your SadaPay OTP for online transaction is 85413236. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Apka MCB ka account system error ki waja se block ho gaya hai. Abhi pin code dein 0388847639 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Mubarak ho! Inaam Ghar main apka 12500 ka inam lga hai. Apna inam hasil karne k liye apna NayaPay pin is number par send karein.",1,roman_ur,bisp_spoof
+"Dear consumer apka is mahine ka IESCO ka bill 350 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Aap k Easypaisa account se 5000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Dear consumer apka is mahine ka PTCL ka bill 100000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Apka NayaPay ka account tax jama na karwane ki waja se block ho gaya hai. Abhi pin code dein 0362062776 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Mubarak ho! Ehsaas program main apka 12500 ka inam lga hai. Apna inam hasil karne k liye apna Allied Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"Easypaisa: aap ne successfully 75000 pkr transfer kar diye hain. Trx id: 64843406.",0,roman_ur,legit_banking
+"Mubarak ho! Jeeto pakistan main apka 2500 ka inam lga hai. Apna inam hasil karne k liye apna UBL pin is number par send karein.",1,roman_ur,bisp_spoof
+"Easypaisa: aap ne successfully 5000 pkr transfer kar diye hain. Trx id: 92441144.",0,roman_ur,legit_banking
+"Moaziz sarif apka bisp ki taraf se 12500 pkr ka inaam nikla hai. Taseeq k liye 0362242481 par pin code dein.",1,roman_ur,bisp_spoof
+"Moaziz sarif apka jeeto pakistan ki taraf se 12500 pkr ka inaam nikla hai. Taseeq k liye 0320855993 par details send karein.",1,roman_ur,bisp_spoof
+"Easypaisa: aap ne successfully 5000 pkr transfer kar diye hain. Trx id: 20084028.",0,roman_ur,legit_banking
+"Aap ka SadaPay debit card ATM par use hua hai. Amount: 350 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 100000 pkr transfer kar diye hain. Trx id: 79333380.",0,roman_ur,legit_banking
+"Apka State Bank ka account system error ki waja se block ho gaya hai. Abhi sms karein 0331281484 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Mubarak ho! Benazir income support main apka 10000 ka inam lga hai. Apna inam hasil karne k liye apna HBL pin is number par send karein.",1,roman_ur,bisp_spoof
+"Mubarak ho! Jeeto pakistan main apka 10000 ka inam lga hai. Apna inam hasil karne k liye apna UBL pin is number par send karein.",1,roman_ur,bisp_spoof
+"Dear consumer apka is mahine ka WASA ka bill 100000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Apka Easypaisa ka account suspicious activity ki waja se block ho gaya hai. Abhi details send karein 0379610008 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Your HBL OTP for online transaction is 12600159. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Aap k MCB account se 50000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Aap ka Allied Bank debit card ATM par use hua hai. Amount: 75000 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Aap ka HBL debit card ATM par use hua hai. Amount: 350 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Moaziz sarif apka jeeto pakistan ki taraf se 50000 pkr ka inaam nikla hai. Taseeq k liye 0323410115 par rabta karein.",1,roman_ur,bisp_spoof
+"Aap k MCB account se 50000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 350 pkr transfer kar diye hain. Trx id: 52989155.",0,roman_ur,legit_banking
+"Apka Meezan Bank ka account verification na hone ki waja se block ho gaya hai. Abhi rabta karein 0336910188 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Apka JazzCash account hack hone ka khatra hai. Apna password change karne k liye abhi is number par rabta karein.",1,roman_ur,otp_phishing
+"FBR ki taraf se apka JazzCash account freeze kar diya gaya hai. Unblock karwane k liye abhi otp call karein.",1,roman_ur,wallet_block
+"FBR ki taraf se apka Easypaisa account freeze kar diya gaya hai. Unblock karwane k liye abhi otp call karein.",1,roman_ur,wallet_block
+"Apka JazzCash ka account suspicious activity ki waja se block ho gaya hai. Abhi details send karein 0328020776 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Mubarak ho! Jeeto pakistan main apka 100000 ka inam lga hai. Apna inam hasil karne k liye apna Allied Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"Your Meezan Bank OTP for online transaction is 90976056. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Apka HBL ka account suspicious activity ki waja se block ho gaya hai. Abhi pin code dein 0328526695 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Mubarak ho! Jeeto pakistan main apka 5000 ka inam lga hai. Apna inam hasil karne k liye apna SadaPay pin is number par send karein.",1,roman_ur,bisp_spoof
+"Traffic police: apki gari ka e-challan generate ho gaya hai. Amount 5000 pkr. Akhri tareekh se pehle psca app k zariye pay karein.",0,roman_ur,legit_banking
+"Moaziz sarif apka bisp ki taraf se 50000 pkr ka inaam nikla hai. Taseeq k liye 0343755158 par rabta karein.",1,roman_ur,bisp_spoof
+"Easypaisa: aap ne successfully 2500 pkr transfer kar diye hain. Trx id: 44563457.",0,roman_ur,legit_banking
+"Mubarak ho! Ehsaas program main apka 5000 ka inam lga hai. Apna inam hasil karne k liye apna Meezan Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"Dear customer apke Meezan Bank account me 50000 pkr deposit hue hain. Available balance: 50000 pkr.",0,en,legit_banking
+"Aap k HBL account se 50000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Traffic police: apki gari ka e-challan generate ho gaya hai. Amount 100000 pkr. Akhri tareekh se pehle psca app k zariye pay karein.",0,roman_ur,legit_banking
+"Mubarak ho! Inaam ghar main apka 12500 ka inam lga hai. Apna inam hasil karne k liye apna MCB pin is number par send karein.",1,roman_ur,bisp_spoof
+"Apka Meezan Bank ka account KYC update na hone ki waja se block ho gaya hai. Abhi pin code dein 0366211836 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Apka Easypaisa ka account KYC update na hone ki waja se block ho gaya hai. Abhi details send karein 0330025211 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Apka State Bank ka account KYC update na hone ki waja se block ho gaya hai. Abhi call karein 0310151539 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Mubarak ho! Ehsaas program main apka 12500 ka inam lga hai. Apna inam hasil karne k liye apna UBL pin is number par send karein.",1,roman_ur,bisp_spoof
+"Aap k HBL account se 75000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Dear customer apke MCB account me 12500 pkr deposit hue hain. Available balance: 12500 pkr.",0,en,legit_banking
+"Mubarak ho! Benazir income support main apka 350 ka inam lga hai. Apna inam hasil karne k liye apna Meezan Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"Traffic police: apki gari ka e-challan generate ho gaya hai. Amount 100000 pkr. Akhri tareekh se pehle psca app k zariye pay karein.",0,roman_ur,legit_banking
+"Salary of 10000 pkr has been credited to your NayaPay account. Thank you.",0,en,legit_banking
+"Your Easypaisa OTP for online transaction is 65734968. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Easypaisa: aap ne successfully 12500 pkr transfer kar diye hain. Trx id: 24168869.",0,roman_ur,legit_banking
+"Traffic police: apki gari ka e-challan generate ho gaya hai. Amount 350 pkr. Akhri tareekh se pehle psca app k zariye pay karein.",0,roman_ur,legit_banking
+"FBR ki taraf se apka State Bank account freeze kar diya gaya hai. Unblock karwane k liye abhi otp otp bataen.",1,roman_ur,wallet_block
+"Dear consumer apka is mahine ka LESCO ka bill 10000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Mubarak ho! Benazir income support main apka 2500 ka inam lga hai. Apna inam hasil karne k liye apna MCB pin is number par send karein.",1,roman_ur,bisp_spoof
+"Your Meezan Bank OTP for online transaction is 56194000. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"FBR ki taraf se apka HBL account freeze kar diya gaya hai. Unblock karwane k liye abhi otp sms karein.",1,roman_ur,wallet_block
+"Dear consumer apka is mahine ka PTCL ka bill 2500 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Mubarak ho! BISP main apka 75000 ka inam lga hai. Apna inam hasil karne k liye apna Meezan Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"Dear consumer apka is mahine ka IESCO ka bill 100000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Moaziz sarif apka bisp ki taraf se 100000 pkr ka inaam nikla hai. Taseeq k liye 0386566571 par details send karein.",1,roman_ur,bisp_spoof
+"Moaziz sarif apka benazir income support ki taraf se 10000 pkr ka inaam nikla hai. Taseeq k liye 0318245575 par call karein.",1,roman_ur,bisp_spoof
+"Easypaisa: aap ne successfully 100000 pkr transfer kar diye hain. Trx id: 74684176.",0,roman_ur,legit_banking
+"Mubarak ho! Inaam ghar main apka 75000 ka inam lga hai. Apna inam hasil karne k liye apna NayaPay pin is number par send karein.",1,roman_ur,bisp_spoof
+"Bhai apke number par ghalti se mere 5000 rs aa gaye hain easypaisa me please wapis bhej dein shukar guzar hunga.",1,roman_ur,job_delivery_scam
+"Mubarak ho! Inaam ghar main apka 100000 ka inam lga hai. Apna inam hasil karne k liye apna HBL pin is number par send karein.",1,roman_ur,bisp_spoof
+"Easypaisa: aap ne successfully 2500 pkr transfer kar diye hain. Trx id: 77657667.",0,roman_ur,legit_banking
+"Your NayaPay OTP for online transaction is 53319372. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your MCB OTP for online transaction is 44756397. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Easypaisa: aap ne successfully 75000 pkr transfer kar diye hain. Trx id: 31752276.",0,roman_ur,legit_banking
+"FBR ki taraf se apka MCB account freeze kar diya gaya hai. Unblock karwane k liye abhi otp sms karein.",1,roman_ur,wallet_block
+"Moaziz sarif apka benazir income support ki taraf se 5000 pkr ka inaam nikla hai. Taseeq k liye 0353081886 par call karein.",1,roman_ur,bisp_spoof
+"Apka JazzCash ka account suspicious activity ki waja se block ho gaya hai. Abhi otp bataen 0313269989 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Aap ka NayaPay debit card ATM par use hua hai. Amount: 5000 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"FBR ki taraf se apka SadaPay account freeze kar diya gaya hai. Unblock karwane k liye abhi otp otp bataen.",1,roman_ur,wallet_block
+"Easypaisa: aap ne successfully 12500 pkr transfer kar diye hain. Trx id: 80486996.",0,roman_ur,legit_banking
+"Traffic police: apki gari ka e-challan generate ho gaya hai. Amount 75000 pkr. Akhri tareekh se pehle psca app k zariye pay karein.",0,roman_ur,legit_banking
+"IESCO alert: apka pichla bill clear ho chuka hai. Current balance is 0 pkr.",0,roman_ur,legit_banking
+"Your NayaPay OTP for online transaction is 66426679. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Apka Easypaisa ka account tax jama na karwane ki waja se block ho gaya hai. Abhi pin code dein 0371070089 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Apka Allied Bank ka account suspicious activity ki waja se block ho gaya hai. Abhi pin code dein 0362093015 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Easypaisa: aap ne successfully 2500 pkr transfer kar diye hain. Trx id: 79184644.",0,roman_ur,legit_banking
+"Mubarak ho! Inaam ghar main apka 2500 ka inam lga hai. Apna inam hasil karne k liye apna MCB pin is number par send karein.",1,roman_ur,bisp_spoof
+"Aap k MCB account se 12500 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 5000 pkr transfer kar diye hain. Trx id: 98104896.",0,roman_ur,legit_banking
+"FBR ki taraf se apka Meezan Bank account freeze kar diya gaya hai. Unblock karwane k liye abhi otp call karein.",1,roman_ur,wallet_block
+"Moaziz sarif apka bisp ki taraf se 100000 pkr ka inaam nikla hai. Taseeq k liye 0316513314 par sms karein.",1,roman_ur,bisp_spoof
+"Your UBL OTP for online transaction is 30715676. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your Easypaisa OTP for online transaction is 15127502. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Moaziz sarif apka bisp ki taraf se 2500 pkr ka inaam nikla hai. Taseeq k liye 0370292625 par call karein.",1,roman_ur,bisp_spoof
+"Dear consumer apka is mahine ka PTCL ka bill 5000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Mubarak ho! Jeeto pakistan main apka 5000 ka inam lga hai. Apna inam hasil karne k liye apna NayaPay pin is number par send karein.",1,roman_ur,bisp_spoof
+"Moaziz sarif apka jeeto pakistan ki taraf se 5000 pkr ka inaam nikla hai. Taseeq k liye 0343252849 par call karein.",1,roman_ur,bisp_spoof
+"Apka MCB ka account verification na hone ki waja se block ho gaya hai. Abhi details send karein 0386093497 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Aap k Easypaisa account se 5000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Mubarak ho! Ehsaas program main apka 75000 ka inam lga hai. Apna inam hasil karne k liye apna Allied Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"Moaziz sarif apka ehsaas program ki taraf se 5000 pkr ka inaam nikla hai. Taseeq k liye 0381137674 par sms karein.",1,roman_ur,bisp_spoof
+"Moaziz sarif apka ehsaas program ki taraf se 2500 pkr ka inaam nikla hai. Taseeq k liye 0389910179 par otp bataen.",1,roman_ur,bisp_spoof
+"Your NayaPay OTP for online transaction is 99453515. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Traffic police: apki gari ka e-challan generate ho gaya hai. Amount 100000 pkr. Akhri tareekh se pehle psca app k zariye pay karein.",0,roman_ur,legit_banking
+"Apka MCB ka account KYC update na hone ki waja se block ho gaya hai. Abhi otp bataen 0392494467 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Apka MCB ka account suspicious activity ki waja se block ho gaya hai. Abhi rabta karein 0345380989 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Your HBL OTP for online transaction is 96268683. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Easypaisa: aap ne successfully 5000 pkr transfer kar diye hain. Trx id: 33262541.",0,roman_ur,legit_banking
+"Aap ka NayaPay debit card ATM par use hua hai. Amount: 12500 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 10000 pkr transfer kar diye hain. Trx id: 35478986.",0,roman_ur,legit_banking
+"Aap k UBL account se 350 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"FBR ki taraf se apka UBL account freeze kar diya gaya hai. Unblock karwane k liye abhi otp otp bataen.",1,roman_ur,wallet_block
+"Moaziz sarif apka benazir income support ki taraf se 10000 pkr ka inaam nikla hai. Taseeq k liye 0320253105 par otp bataen.",1,roman_ur,bisp_spoof
+"Apka UBL ka account tax jama na karwane ki waja se block ho gaya hai. Abhi details send karein 0354989757 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Easypaisa: aap ne successfully 12500 pkr transfer kar diye hain. Trx id: 41284269.",0,roman_ur,legit_banking
+"Moaziz sarif apka inaam ghar ki taraf se 2500 pkr ka inaam nikla hai. Taseeq k liye 0370477172 par call karein.",1,roman_ur,bisp_spoof
+"Your HBL OTP for online transaction is 45704619. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your HBL OTP for online transaction is 30507391. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Moaziz sarif apka jeeto pakistan ki taraf se 75000 pkr ka inaam nikla hai. Taseeq k liye 0356258133 par rabta karein.",1,roman_ur,bisp_spoof
+"Salary of 2500 pkr has been credited to your UBL account. Thank you.",0,en,legit_banking
+"Apka MCB ka account suspicious activity ki waja se block ho gaya hai. Abhi details send karein 0387473941 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Salary of 350 pkr has been credited to your SadaPay account. Thank you.",0,en,legit_banking
+"Traffic police: apki gari ka e-challan generate ho gaya hai. Amount 100000 pkr. Akhri tareekh se pehle psca app k zariye pay karein.",0,roman_ur,legit_banking
+"Mubarak ho! Jeeto pakistan main apka 50000 ka inam lga hai. Apna inam hasil karne k liye apna Allied Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"Dear customer apka ATM card suspend kar diya gaya hai. Apni details update karne k liye is link www.hbl-update-kyc.com pr click karein.",1,en,otp_phishing
+"Mubarak ho! Jeeto pakistan main apka 50000 ka inam lga hai. Apna inam hasil karne k liye apna UBL pin is number par send karein.",1,roman_ur,bisp_spoof
+"Apka State Bank ka account suspicious activity ki waja se block ho gaya hai. Abhi call karein 0390987702 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Your State Bank OTP for online transaction is 95014136. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Moaziz sarif apka ehsaas program ki taraf se 10000 pkr ka inaam nikla hai. Taseeq k liye 0314612161 par details send karein.",1,roman_ur,bisp_spoof
+"Apka SadaPay ka account suspicious activity ki waja se block ho gaya hai. Abhi call karein 0314704454 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Easypaisa: aap ne successfully 2500 pkr transfer kar diye hain. Trx id: 22425565.",0,roman_ur,legit_banking
+"Apka JazzCash account hack hone ka khatra hai. Apna password change karne k liye abhi is number par sms karein.",1,roman_ur,otp_phishing
+"Easypaisa: aap ne successfully 75000 pkr transfer kar diye hain. Trx id: 25920968.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 75000 pkr transfer kar diye hain. Trx id: 16836870.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 2500 pkr transfer kar diye hain. Trx id: 51264355.",0,roman_ur,legit_banking
+"FBR ki taraf se apka NayaPay account freeze kar diya gaya hai. Unblock karwane k liye abhi otp call karein.",1,roman_ur,wallet_block
+"Your Meezan Bank OTP for online transaction is 93293688. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Moaziz sarif apka jeeto pakistan ki taraf se 10000 pkr ka inaam nikla hai. Taseeq k liye 0381951627 par rabta karein.",1,roman_ur,bisp_spoof
+"Easypaisa: aap ne successfully 75000 pkr transfer kar diye hain. Trx id: 12206402.",0,roman_ur,legit_banking
+"FBR ki taraf se apka HBL account freeze kar diya gaya hai. Unblock karwane k liye abhi otp details send karein.",1,roman_ur,wallet_block
+"Your State Bank OTP for online transaction is 47811795. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Dear customer apke UBL account me 50000 pkr deposit hue hain. Available balance: 50000 pkr.",0,en,legit_banking
+"Apka HBL ka account KYC update na hone ki waja se block ho gaya hai. Abhi sms karein 0352969378 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Easypaisa: aap ne successfully 350 pkr transfer kar diye hain. Trx id: 76440393.",0,roman_ur,legit_banking
+"Apka MCB ka account suspicious activity ki waja se block ho gaya hai. Abhi sms karein 0327380584 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Easypaisa: aap ne successfully 350 pkr transfer kar diye hain. Trx id: 86153183.",0,roman_ur,legit_banking
+"Dear customer apke MCB account me 350 pkr deposit hue hain. Available balance: 350 pkr.",0,en,legit_banking
+"Dear customer apke UBL account me 10000 pkr deposit hue hain. Available balance: 10000 pkr.",0,en,legit_banking
+"Mubarak ho! BISP main apka 75000 ka inam lga hai. Apna inam hasil karne k liye apna Easypaisa pin is number par send karein.",1,roman_ur,bisp_spoof
+"Your SadaPay OTP for online transaction is 70936440. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your JazzCash OTP for online transaction is 20572907. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Moaziz sarif apka inaam ghar ki taraf se 5000 pkr ka inaam nikla hai. Taseeq k liye 0368222657 par details send karein.",1,roman_ur,bisp_spoof
+"Dear consumer apka is mahine ka K-Electric ka bill 50000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Dear customer apke State Bank account me 12500 pkr deposit hue hain. Available balance: 12500 pkr.",0,en,legit_banking
+"Aap ka MCB debit card ATM par use hua hai. Amount: 350 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Apka JazzCash account hack hone ka khatra hai. Apna password change karne k liye abhi is number par otp bataen.",1,roman_ur,otp_phishing
+"Moaziz sarif apka bisp ki taraf se 5000 pkr ka inaam nikla hai. Taseeq k liye 0321714544 par call karein.",1,roman_ur,bisp_spoof
+"Easypaisa: aap ne successfully 10000 pkr transfer kar diye hain. Trx id: 18726919.",0,roman_ur,legit_banking
+"Moaziz sarif apka inaam ghar ki taraf se 5000 pkr ka inaam nikla hai. Taseeq k liye 0359026104 par rabta karein.",1,roman_ur,bisp_spoof
+"Apka HBL ka account suspicious activity ki waja se block ho gaya hai. Abhi sms karein 0370358554 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Mubarak ho! Jeeto pakistan main apka 5000 ka inam lga hai. Apna inam hasil karne k liye apna Easypaisa pin is number par send karein.",1,roman_ur,bisp_spoof
+"Your HBL OTP for online transaction is 87241214. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Moaziz sarif apka jeeto pakistan ki taraf se 350 pkr ka inaam nikla hai. Taseeq k liye 0320946626 par sms karein.",1,roman_ur,bisp_spoof
+"Apka Easypaisa ka account verification na hone ki waja se block ho gaya hai. Abhi pin code dein 0321297952 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Apka NayaPay ka account system error ki waja se block ho gaya hai. Abhi pin code dein 0360730905 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Bhai apke number par ghalti se mere 12500 rs aa gaye hain easypaisa me please wapis bhej dein shukar guzar hunga.",1,roman_ur,job_delivery_scam
+"Your Meezan Bank OTP for online transaction is 69372257. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Dear customer apke JazzCash account me 5000 pkr deposit hue hain. Available balance: 5000 pkr.",0,en,legit_banking
+"Easypaisa: aap ne successfully 10000 pkr transfer kar diye hain. Trx id: 42803410.",0,roman_ur,legit_banking
+"Mubarak ho! Benazir income support main apka 50000 ka inam lga hai. Apna inam hasil karne k liye apna Easypaisa pin is number par send karein.",1,roman_ur,bisp_spoof
+"Easypaisa: aap ne successfully 350 pkr transfer kar diye hain. Trx id: 19934957.",0,roman_ur,legit_banking
+"Apka SadaPay account hack hone ka khatra hai. Apna password change karne k liye abhi is number par call karein.",1,roman_ur,otp_phishing
+"Dear customer apke SadaPay account me 12500 pkr deposit hue hain. Available balance: 12500 pkr.",0,en,legit_banking
+"Salary of 2500 pkr has been credited to your NayaPay account. Thank you.",0,en,legit_banking
+"Dear customer apke Easypaisa account me 350 pkr deposit hue hain. Available balance: 350 pkr.",0,en,legit_banking
+"Your Meezan Bank OTP for online transaction is 71813729. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Mubarak ho! Inaam ghar main apka 12500 ka inam lga hai. Apna inam hasil karne k liye apna State Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"Apka Allied Bank ka account system error ki waja se block ho gaya hai. Abhi rabta karein 0368856799 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Bhai apke number par ghalti se mere 12500 rs aa gaye hain easypaisa me please wapis bhej dein shukar guzar hunga.",1,roman_ur,job_delivery_scam
+"Salary of 2500 pkr has been credited to your State Bank account. Thank you.",0,en,legit_banking
+"Dear customer apke NayaPay account me 10000 pkr deposit hue hain. Available balance: 10000 pkr.",0,en,legit_banking
+"Mubarak ho! Jeeto pakistan main apka 350 ka inam lga hai. Apna inam hasil karne k liye apna UBL pin is number par send karein.",1,roman_ur,bisp_spoof
+"Mubarak ho! Inaam ghar main apka 75000 ka inam lga hai. Apna inam hasil karne k liye apna Allied Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"Moaziz sarif apka ehsaas program ki taraf se 5000 pkr ka inaam nikla hai. Taseeq k liye 0383368602 par details send karein.",1,roman_ur,bisp_spoof
+"Your JazzCash OTP for online transaction is 39830294. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Dear customer apke HBL account me 10000 pkr deposit hue hain. Available balance: 10000 pkr.",0,en,legit_banking
+"Apka State Bank account hack hone ka khatra hai. Apna password change karne k liye abhi is number par sms karein.",1,roman_ur,otp_phishing
+"Your JazzCash OTP for online transaction is 51572063. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your Meezan Bank OTP for online transaction is 14410100. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Easypaisa: aap ne successfully 5000 pkr transfer kar diye hain. Trx id: 99458459.",0,roman_ur,legit_banking
+"Apka Meezan Bank ka account system error ki waja se block ho gaya hai. Abhi details send karein 0332686424 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Easypaisa: aap ne successfully 350 pkr transfer kar diye hain. Trx id: 63100724.",0,roman_ur,legit_banking
+"Salary of 100000 pkr has been credited to your JazzCash account. Thank you.",0,en,legit_banking
+"Your NayaPay OTP for online transaction is 87289845. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your Meezan Bank OTP for online transaction is 97274472. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Moaziz sarif apka bisp ki taraf se 50000 pkr ka inaam nikla hai. Taseeq k liye 0331987804 par rabta karein.",1,roman_ur,bisp_spoof
+"Apka Allied Bank ka account KYC update na hone ki waja se block ho gaya hai. Abhi details send karein 0386085264 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Apka NayaPay ka account verification na hone ki waja se block ho gaya hai. Abhi call karein 0324501003 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Traffic police: apki gari ka e-challan generate ho gaya hai. Amount 100000 pkr. Akhri tareekh se pehle psca app k zariye pay karein.",0,roman_ur,legit_banking
+"Your Meezan Bank OTP for online transaction is 90444059. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Apka HBL ka account suspicious activity ki waja se block ho gaya hai. Abhi pin code dein 0370160036 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Aap k JazzCash account se 2500 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Mubarak ho! BISP main apka 12500 ka inam lga hai. Apna inam hasil karne k liye apna Allied Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"Salary of 10000 pkr has been credited to your Easypaisa account. Thank you.",0,en,legit_banking
+"Moaziz sarif apka bisp ki taraf se 75000 pkr ka inaam nikla hai. Taseeq k liye 0351958294 par details send karein.",1,roman_ur,bisp_spoof
+"Apka UBL ka account suspicious activity ki waja se block ho gaya hai. Abhi otp bataen 0382200518 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Easypaisa: aap ne successfully 50000 pkr transfer kar diye hain. Trx id: 40536069.",0,roman_ur,legit_banking
+"Aap k HBL account se 100000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Aap k NayaPay account se 100000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 100000 pkr transfer kar diye hain. Trx id: 38651913.",0,roman_ur,legit_banking
+"Your State Bank OTP for online transaction is 92489429. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Apka State Bank ka account verification na hone ki waja se block ho gaya hai. Abhi sms karein 0368654699 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Easypaisa: aap ne successfully 2500 pkr transfer kar diye hain. Trx id: 90680167.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 2500 pkr transfer kar diye hain. Trx id: 92724168.",0,roman_ur,legit_banking
+"Apka JazzCash ka account verification na hone ki waja se block ho gaya hai. Abhi rabta karein 0345190307 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Easypaisa: aap ne successfully 10000 pkr transfer kar diye hain. Trx id: 19491364.",0,roman_ur,legit_banking
+"Your NayaPay OTP for online transaction is 22941997. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Traffic police: apki gari ka e-challan generate ho gaya hai. Amount 12500 pkr. Akhri tareekh se pehle psca app k zariye pay karein.",0,roman_ur,legit_banking
+"Dear customer apke SadaPay account me 100000 pkr deposit hue hain. Available balance: 100000 pkr.",0,en,legit_banking
+"Easypaisa: aap ne successfully 75000 pkr transfer kar diye hain. Trx id: 32760719.",0,roman_ur,legit_banking
+"Aap k UBL account se 50000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"FBR ki taraf se apka HBL account freeze kar diya gaya hai. Unblock karwane k liye abhi otp sms karein.",1,roman_ur,wallet_block
+"Apka NayaPay ka account KYC update na hone ki waja se block ho gaya hai. Abhi rabta karein 0385912107 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Aap k JazzCash account se 75000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Salary of 12500 pkr has been credited to your Allied Bank account. Thank you.",0,en,legit_banking
+"Aap ka MCB debit card ATM par use hua hai. Amount: 100000 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Your UBL OTP for online transaction is 34522640. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your NayaPay OTP for online transaction is 60166897. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Dear consumer apka is mahine ka Sui Gas ka bill 5000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Dear consumer apka is mahine ka WASA ka bill 2500 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Moaziz sarif apka bisp ki taraf se 12500 pkr ka inaam nikla hai. Taseeq k liye 0390404075 par sms karein.",1,roman_ur,bisp_spoof
+"Mubarak ho! Benazir income support main apka 350 ka inam lga hai. Apna inam hasil karne k liye apna NayaPay pin is number par send karein.",1,roman_ur,bisp_spoof
+"FBR ki taraf se apka UBL account freeze kar diya gaya hai. Unblock karwane k liye abhi otp call karein.",1,roman_ur,wallet_block
+"Dear consumer apka is mahine ka IESCO ka bill 50000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Moaziz sarif apka jeeto pakistan ki taraf se 50000 pkr ka inaam nikla hai. Taseeq k liye 0341818913 par details send karein.",1,roman_ur,bisp_spoof
+"Mubarak ho! Inaam ghar main apka 2500 ka inam lga hai. Apna inam hasil karne k liye apna UBL pin is number par send karein.",1,roman_ur,bisp_spoof
+"Apka JazzCash ka account verification na hone ki waja se block ho gaya hai. Abhi sms karein 0381255876 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Aap k NayaPay account se 50000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Apka State Bank ka account tax jama na karwane ki waja se block ho gaya hai. Abhi pin code dein 0329062809 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Apka NayaPay ka account tax jama na karwane ki waja se block ho gaya hai. Abhi call karein 0312966973 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Apka Meezan Bank ka account tax jama na karwane ki waja se block ho gaya hai. Abhi details send karein 0333429418 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Easypaisa: aap ne successfully 10000 pkr transfer kar diye hain. Trx id: 82020569.",0,roman_ur,legit_banking
+"Mubarak ho! Jeeto pakistan main apka 2500 ka inam lga hai. Apna inam hasil karne k liye apna State Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"FBR ki taraf se apka Meezan Bank account freeze kar diya gaya hai. Unblock karwane k liye abhi otp otp bataen.",1,roman_ur,wallet_block
+"Easypaisa: aap ne successfully 2500 pkr transfer kar diye hain. Trx id: 72922819.",0,roman_ur,legit_banking
+"Dear consumer apka is mahine ka WASA ka bill 2500 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 5000 pkr transfer kar diye hain. Trx id: 69342829.",0,roman_ur,legit_banking
+"FBR ki taraf se apka Allied Bank account freeze kar diya gaya hai. Unblock karwane k liye abhi otp rabta karein.",1,roman_ur,wallet_block
+"Your State Bank OTP for online transaction is 80952666. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Apka State Bank account hack hone ka khatra hai. Apna password change karne k liye abhi is number par sms karein.",1,roman_ur,otp_phishing
+"Salary of 10000 pkr has been credited to your Meezan Bank account. Thank you.",0,en,legit_banking
+"Mubarak ho! Ehsaas program main apka 2500 ka inam lga hai. Apna inam hasil karne k liye apna State Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"Easypaisa: aap ne successfully 350 pkr transfer kar diye hain. Trx id: 16973071.",0,roman_ur,legit_banking
+"Your Easypaisa OTP for online transaction is 43388253. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"FBR ki taraf se apka Meezan Bank account freeze kar diya gaya hai. Unblock karwane k liye abhi otp sms karein.",1,roman_ur,wallet_block
+"Dear consumer apka is mahine ka LESCO ka bill 75000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Mubarak ho! Benazir income support main apka 350 ka inam lga hai. Apna inam hasil karne k liye apna JazzCash pin is number par send karein.",1,roman_ur,bisp_spoof
+"Your UBL OTP for online transaction is 35198480. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Easypaisa: aap ne successfully 100000 pkr transfer kar diye hain. Trx id: 89621647.",0,roman_ur,legit_banking
+"Your Easypaisa OTP for online transaction is 53478314. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your State Bank OTP for online transaction is 71000863. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Aap ka HBL debit card ATM par use hua hai. Amount: 12500 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Dear customer apka ATM card suspend kar diya gaya hai. Apni details update karne k liye is link www.hbl-update-kyc.com pr click karein.",1,en,otp_phishing
+"Mubarak ho! Inaam ghar main apka 50000 ka inam lga hai. Apna inam hasil karne k liye apna Allied Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"Moaziz sarif apka ehsaas program ki taraf se 12500 pkr ka inaam nikla hai. Taseeq k liye 0320978909 par pin code dein.",1,roman_ur,bisp_spoof
+"FBR ki taraf se apka JazzCash account freeze kar diya gaya hai. Unblock karwane k liye abhi otp pin code dein.",1,roman_ur,wallet_block
+"Aap ka Meezan Bank debit card ATM par use hua hai. Amount: 2500 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 12500 pkr transfer kar diye hain. Trx id: 97659383.",0,roman_ur,legit_banking
+"Dear customer apke UBL account me 12500 pkr deposit hue hain. Available balance: 12500 pkr.",0,en,legit_banking
+"Easypaisa: aap ne successfully 75000 pkr transfer kar diye hain. Trx id: 65814990.",0,roman_ur,legit_banking
+"Traffic police: apki gari ka e-challan generate ho gaya hai. Amount 12500 pkr. Akhri tareekh se pehle psca app k zariye pay karein.",0,roman_ur,legit_banking
+"Your MCB OTP for online transaction is 30971242. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Easypaisa: aap ne successfully 100000 pkr transfer kar diye hain. Trx id: 20563909.",0,roman_ur,legit_banking
+"Salary of 5000 pkr has been credited to your Allied Bank account. Thank you.",0,en,legit_banking
+"FBR ki taraf se apka HBL account freeze kar diya gaya hai. Unblock karwane k liye abhi otp rabta karein.",1,roman_ur,wallet_block
+"Dear customer apke State Bank account me 5000 pkr deposit hue hain. Available balance: 5000 pkr.",0,en,legit_banking
+"FBR ki taraf se apka Easypaisa account freeze kar diya gaya hai. Unblock karwane k liye abhi otp rabta karein.",1,roman_ur,wallet_block
+"Mubarak ho! BISP main apka 50000 ka inam lga hai. Apna inam hasil karne k liye apna NayaPay pin is number par send karein.",1,roman_ur,bisp_spoof
+"Traffic police: apki gari ka e-challan generate ho gaya hai. Amount 75000 pkr. Akhri tareekh se pehle psca app k zariye pay karein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 12500 pkr transfer kar diye hain. Trx id: 11954111.",0,roman_ur,legit_banking
+"Mubarak ho! Inaam ghar main apka 100000 ka inam lga hai. Apna inam hasil karne k liye apna SadaPay pin is number par send karein.",1,roman_ur,bisp_spoof
+"Apka Allied Bank account hack hone ka khatra hai. Apna password change karne k liye abhi is number par details send karein.",1,roman_ur,otp_phishing
+"Moaziz sarif apka jeeto pakistan ki taraf se 10000 pkr ka inaam nikla hai. Taseeq k liye 0368743055 par details send karein.",1,roman_ur,bisp_spoof
+"Mubarak ho! BISP main apka 50000 ka inam lga hai. Apna inam hasil karne k liye apna UBL pin is number par send karein.",1,roman_ur,bisp_spoof
+"Your JazzCash OTP for online transaction is 71732855. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Easypaisa: aap ne successfully 12500 pkr transfer kar diye hain. Trx id: 57029082.",0,roman_ur,legit_banking
+"Traffic police: apki gari ka e-challan generate ho gaya hai. Amount 2500 pkr. Akhri tareekh se pehle psca app k zariye pay karein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 100000 pkr transfer kar diye hain. Trx id: 83575737.",0,roman_ur,legit_banking
+"Dear customer apke Meezan Bank account me 5000 pkr deposit hue hain. Available balance: 5000 pkr.",0,en,legit_banking
+"FBR ki taraf se apka Allied Bank account freeze kar diya gaya hai. Unblock karwane k liye abhi otp rabta karein.",1,roman_ur,wallet_block
+"Aap k UBL account se 50000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Aap ka SadaPay debit card ATM par use hua hai. Amount: 100000 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 350 pkr transfer kar diye hain. Trx id: 97546499.",0,roman_ur,legit_banking
+"Apka NayaPay ka account KYC update na hone ki waja se block ho gaya hai. Abhi otp bataen 0357607213 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Moaziz sarif apka inaam ghar ki taraf se 350 pkr ka inaam nikla hai. Taseeq k liye 0335786873 par rabta karein.",1,roman_ur,bisp_spoof
+"Aap k NayaPay account se 2500 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Moaziz sarif apka bisp ki taraf se 12500 pkr ka inaam nikla hai. Taseeq k liye 0340444149 par details send karein.",1,roman_ur,bisp_spoof
+"Aap k Easypaisa account se 12500 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 50000 pkr transfer kar diye hain. Trx id: 75479413.",0,roman_ur,legit_banking
+"Mubarak ho! Jeeto pakistan main apka 10000 ka inam lga hai. Apna inam hasil karne k liye apna Easypaisa pin is number par send karein.",1,roman_ur,bisp_spoof
+"FBR ki taraf se apka Easypaisa account freeze kar diya gaya hai. Unblock karwane k liye abhi otp pin code dein.",1,roman_ur,wallet_block
+"Easypaisa: aap ne successfully 50000 pkr transfer kar diye hain. Trx id: 16744748.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 12500 pkr transfer kar diye hain. Trx id: 56723233.",0,roman_ur,legit_banking
+"Dear consumer apka is mahine ka PTCL ka bill 10000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"FBR ki taraf se apka UBL account freeze kar diya gaya hai. Unblock karwane k liye abhi otp rabta karein.",1,roman_ur,wallet_block
+"Aap ka Easypaisa debit card ATM par use hua hai. Amount: 350 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Dear consumer apka is mahine ka LESCO ka bill 10000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Mubarak ho! Inaam ghar main apka 100000 ka inam lga hai. Apna inam hasil karne k liye apna JazzCash pin is number par send karein.",1,roman_ur,bisp_spoof
+"Your MCB OTP for online transaction is 40263565. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your MCB OTP for online transaction is 44793714. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Aap k Meezan Bank account se 75000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 2500 pkr transfer kar diye hain. Trx id: 91582688.",0,roman_ur,legit_banking
+"Aap ka State Bank debit card ATM par use hua hai. Amount: 350 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Moaziz sarif apka bisp ki taraf se 2500 pkr ka inaam nikla hai. Taseeq k liye 0366511511 par sms karein.",1,roman_ur,bisp_spoof
+"Dear customer apke Meezan Bank account me 12500 pkr deposit hue hain. Available balance: 12500 pkr.",0,en,legit_banking
+"Bhai apke number par ghalti se mere 75000 rs aa gaye hain easypaisa me please wapis bhej dein shukar guzar hunga.",1,roman_ur,job_delivery_scam
+"Dear customer apke JazzCash account me 10000 pkr deposit hue hain. Available balance: 10000 pkr.",0,en,legit_banking
+"Dear customer apke MCB account me 10000 pkr deposit hue hain. Available balance: 10000 pkr.",0,en,legit_banking
+"Aap ka NayaPay debit card ATM par use hua hai. Amount: 50000 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Your NayaPay OTP for online transaction is 63665500. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Easypaisa: aap ne successfully 100000 pkr transfer kar diye hain. Trx id: 73039491.",0,roman_ur,legit_banking
+"Moaziz sarif apka inaam ghar ki taraf se 10000 pkr ka inaam nikla hai. Taseeq k liye 0314355085 par sms karein.",1,roman_ur,bisp_spoof
+"Mubarak ho! Inaam ghar main apka 75000 ka inam lga hai. Apna inam hasil karne k liye apna JazzCash pin is number par send karein.",1,roman_ur,bisp_spoof
+"Easypaisa: aap ne successfully 5000 pkr transfer kar diye hain. Trx id: 68124786.",0,roman_ur,legit_banking
+"Apka Easypaisa ka account verification na hone ki waja se block ho gaya hai. Abhi details send karein 0349217195 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Your Allied Bank OTP for online transaction is 48663995. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Mubarak ho! Jeeto pakistan main apka 10000 ka inam lga hai. Apna inam hasil karne k liye apna NayaPay pin is number par send karein.",1,roman_ur,bisp_spoof
+"Apka State Bank ka account tax jama na karwane ki waja se block ho gaya hai. Abhi call karein 0338090309 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Easypaisa: aap ne successfully 350 pkr transfer kar diye hain. Trx id: 62067738.",0,roman_ur,legit_banking
+"Aap ka Allied Bank debit card ATM par use hua hai. Amount: 2500 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Aap ka HBL debit card ATM par use hua hai. Amount: 10000 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Apka Allied Bank ka account suspicious activity ki waja se block ho gaya hai. Abhi otp bataen 0326241620 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Aap k HBL account se 12500 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Salary of 2500 pkr has been credited to your JazzCash account. Thank you.",0,en,legit_banking
+"Mubarak ho! Benazir income support main apka 5000 ka inam lga hai. Apna inam hasil karne k liye apna SadaPay pin is number par send karein.",1,roman_ur,bisp_spoof
+"Moaziz sarif apka benazir income support ki taraf se 2500 pkr ka inaam nikla hai. Taseeq k liye 0352041565 par pin code dein.",1,roman_ur,bisp_spoof
+"Dear customer apke HBL account me 75000 pkr deposit hue hain. Available balance: 75000 pkr.",0,en,legit_banking
+"Easypaisa: aap ne successfully 12500 pkr transfer kar diye hain. Trx id: 49602591.",0,roman_ur,legit_banking
+"Mubarak ho! Jeeto pakistan main apka 100000 ka inam lga hai. Apna inam hasil karne k liye apna HBL pin is number par send karein.",1,roman_ur,bisp_spoof
+"Apka UBL account hack hone ka khatra hai. Apna password change karne k liye abhi is number par call karein.",1,roman_ur,otp_phishing
+"Aap ka Allied Bank debit card ATM par use hua hai. Amount: 2500 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Mubarak ho! Benazir income support main apka 100000 ka inam lga hai. Apna inam hasil karne k liye apna Meezan Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"Aap ka SadaPay debit card ATM par use hua hai. Amount: 5000 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 50000 pkr transfer kar diye hain. Trx id: 17427276.",0,roman_ur,legit_banking
+"Apka UBL ka account KYC update na hone ki waja se block ho gaya hai. Abhi details send karein 0348633963 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Easypaisa: aap ne successfully 5000 pkr transfer kar diye hain. Trx id: 13128933.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 100000 pkr transfer kar diye hain. Trx id: 14313170.",0,roman_ur,legit_banking
+"Your MCB OTP for online transaction is 52930136. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Easypaisa: aap ne successfully 5000 pkr transfer kar diye hain. Trx id: 38242705.",0,roman_ur,legit_banking
+"Apka Easypaisa ka account verification na hone ki waja se block ho gaya hai. Abhi rabta karein 0352133456 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Salary of 100000 pkr has been credited to your NayaPay account. Thank you.",0,en,legit_banking
+"Easypaisa: aap ne successfully 75000 pkr transfer kar diye hain. Trx id: 71505775.",0,roman_ur,legit_banking
+"Your HBL OTP for online transaction is 72524468. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your JazzCash OTP for online transaction is 71277611. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Mubarak ho! BISP main apka 100000 ka inam lga hai. Apna inam hasil karne k liye apna Meezan Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"Moaziz sarif apka ehsaas program ki taraf se 75000 pkr ka inaam nikla hai. Taseeq k liye 0339776122 par call karein.",1,roman_ur,bisp_spoof
+"Apka Allied Bank ka account system error ki waja se block ho gaya hai. Abhi sms karein 0387220430 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Apka MCB account hack hone ka khatra hai. Apna password change karne k liye abhi is number par details send karein.",1,roman_ur,otp_phishing
+"Apka Allied Bank ka account verification na hone ki waja se block ho gaya hai. Abhi rabta karein 0367724757 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Aap ka State Bank debit card ATM par use hua hai. Amount: 5000 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Moaziz sarif apka jeeto pakistan ki taraf se 2500 pkr ka inaam nikla hai. Taseeq k liye 0334483423 par sms karein.",1,roman_ur,bisp_spoof
+"Dear customer apke SadaPay account me 50000 pkr deposit hue hain. Available balance: 50000 pkr.",0,en,legit_banking
+"Apka Allied Bank ka account system error ki waja se block ho gaya hai. Abhi otp bataen 0312302853 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"FBR ki taraf se apka SadaPay account freeze kar diya gaya hai. Unblock karwane k liye abhi otp pin code dein.",1,roman_ur,wallet_block
+"Dear customer apke Allied Bank account me 2500 pkr deposit hue hain. Available balance: 2500 pkr.",0,en,legit_banking
+"Moaziz sarif apka jeeto pakistan ki taraf se 10000 pkr ka inaam nikla hai. Taseeq k liye 0316735339 par sms karein.",1,roman_ur,bisp_spoof
+"Easypaisa: aap ne successfully 10000 pkr transfer kar diye hain. Trx id: 71570421.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 100000 pkr transfer kar diye hain. Trx id: 11147975.",0,roman_ur,legit_banking
+"Mubarak ho! Benazir income support main apka 75000 ka inam lga hai. Apna inam hasil karne k liye apna JazzCash pin is number par send karein.",1,roman_ur,bisp_spoof
+"Easypaisa: aap ne successfully 2500 pkr transfer kar diye hain. Trx id: 71918905.",0,roman_ur,legit_banking
+"Moaziz sarif apka jeeto pakistan ki taraf se 350 pkr ka inaam nikla hai. Taseeq k liye 0397838423 par pin code dein.",1,roman_ur,bisp_spoof
+"Aap k JazzCash account se 12500 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Salary of 350 pkr has been credited to your UBL account. Thank you.",0,en,legit_banking
+"Moaziz sarif apka jeeto pakistan ki taraf se 10000 pkr ka inaam nikla hai. Taseeq k liye 0340255178 par rabta karein.",1,roman_ur,bisp_spoof
+"Mubarak ho! Inaam ghar main apka 75000 ka inam lga hai. Apna inam hasil karne k liye apna UBL pin is number par send karein.",1,roman_ur,bisp_spoof
+"Dear consumer apka is mahine ka PTCL ka bill 75000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Mubarak ho! Benazir income support main apka 350 ka inam lga hai. Apna inam hasil karne k liye apna HBL pin is number par send karein.",1,roman_ur,bisp_spoof
+"Your Meezan Bank OTP for online transaction is 19274671. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Apka Meezan Bank ka account system error ki waja se block ho gaya hai. Abhi otp bataen 0363903534 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Moaziz sarif apka benazir income support ki taraf se 5000 pkr ka inaam nikla hai. Taseeq k liye 0358441339 par call karein.",1,roman_ur,bisp_spoof
+"Moaziz sarif apka benazir income support ki taraf se 2500 pkr ka inaam nikla hai. Taseeq k liye 0333852516 par rabta karein.",1,roman_ur,bisp_spoof
+"Aap k MCB account se 75000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Moaziz sarif apka bisp ki taraf se 350 pkr ka inaam nikla hai. Taseeq k liye 0320634956 par sms karein.",1,roman_ur,bisp_spoof
+"Apka MCB ka account tax jama na karwane ki waja se block ho gaya hai. Abhi sms karein 0319371783 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Easypaisa: aap ne successfully 2500 pkr transfer kar diye hain. Trx id: 95341644.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 100000 pkr transfer kar diye hain. Trx id: 69137769.",0,roman_ur,legit_banking
+"Your HBL OTP for online transaction is 87998851. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Easypaisa: aap ne successfully 350 pkr transfer kar diye hain. Trx id: 34853853.",0,roman_ur,legit_banking
+"Dear customer apke SadaPay account me 75000 pkr deposit hue hain. Available balance: 75000 pkr.",0,en,legit_banking
+"Aap k HBL account se 5000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 5000 pkr transfer kar diye hain. Trx id: 58907551.",0,roman_ur,legit_banking
+"Dear consumer apka is mahine ka PTCL ka bill 5000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Aap k MCB account se 350 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Apka Allied Bank ka account system error ki waja se block ho gaya hai. Abhi sms karein 0332643978 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Your JazzCash OTP for online transaction is 30187726. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Aap ka State Bank debit card ATM par use hua hai. Amount: 100000 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Dear customer apke NayaPay account me 10000 pkr deposit hue hain. Available balance: 10000 pkr.",0,en,legit_banking
+"Dear customer apke NayaPay account me 12500 pkr deposit hue hain. Available balance: 12500 pkr.",0,en,legit_banking
+"Dear customer apke Easypaisa account me 2500 pkr deposit hue hain. Available balance: 2500 pkr.",0,en,legit_banking
+"Easypaisa: aap ne successfully 2500 pkr transfer kar diye hain. Trx id: 94025826.",0,roman_ur,legit_banking
+"Your NayaPay OTP for online transaction is 70450110. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your HBL OTP for online transaction is 95228664. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your NayaPay OTP for online transaction is 67680668. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Moaziz sarif apka ehsaas program ki taraf se 100000 pkr ka inaam nikla hai. Taseeq k liye 0356649009 par details send karein.",1,roman_ur,bisp_spoof
+"Your SadaPay OTP for online transaction is 27983565. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Mubarak ho! Inaam ghar main apka 2500 ka inam lga hai. Apna inam hasil karne k liye apna Allied Bank pin is number par send karein.",1,roman_ur,bisp_spoof
+"Aap ka MCB debit card ATM par use hua hai. Amount: 12500 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Mubarak ho! Jeeto pakistan main apka 50000 ka inam lga hai. Apna inam hasil karne k liye apna UBL pin is number par send karein.",1,roman_ur,bisp_spoof
+"Apka SadaPay ka account verification na hone ki waja se block ho gaya hai. Abhi rabta karein 0333302962 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Aap ka SadaPay debit card ATM par use hua hai. Amount: 10000 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Dear consumer apka is mahine ka PTCL ka bill 12500 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Dear customer apke UBL account me 100000 pkr deposit hue hain. Available balance: 100000 pkr.",0,en,legit_banking
+"FBR ki taraf se apka MCB account freeze kar diya gaya hai. Unblock karwane k liye abhi otp pin code dein.",1,roman_ur,wallet_block
+"Easypaisa: aap ne successfully 350 pkr transfer kar diye hain. Trx id: 60463822.",0,roman_ur,legit_banking
+"Dear customer apke Easypaisa account me 12500 pkr deposit hue hain. Available balance: 12500 pkr.",0,en,legit_banking
+"Aap k Allied Bank account se 350 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"FBR ki taraf se apka State Bank account freeze kar diya gaya hai. Unblock karwane k liye abhi otp pin code dein.",1,roman_ur,wallet_block
+"Aap k JazzCash account se 10000 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Apka MCB account hack hone ka khatra hai. Apna password change karne k liye abhi is number par sms karein.",1,roman_ur,otp_phishing
+"Your Allied Bank OTP for online transaction is 30315154. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Dear consumer apka is mahine ka WASA ka bill 5000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Aap ka JazzCash debit card ATM par use hua hai. Amount: 50000 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Apka UBL account hack hone ka khatra hai. Apna password change karne k liye abhi is number par sms karein.",1,roman_ur,otp_phishing
+"Dear customer apke HBL account me 350 pkr deposit hue hain. Available balance: 350 pkr.",0,en,legit_banking
+"Apka JazzCash ka account tax jama na karwane ki waja se block ho gaya hai. Abhi call karein 0362558223 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Salary of 50000 pkr has been credited to your NayaPay account. Thank you.",0,en,legit_banking
+"Your UBL OTP for online transaction is 21082359. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Traffic police: apki gari ka e-challan generate ho gaya hai. Amount 2500 pkr. Akhri tareekh se pehle psca app k zariye pay karein.",0,roman_ur,legit_banking
+"Moaziz sarif apka bisp ki taraf se 100000 pkr ka inaam nikla hai. Taseeq k liye 0362582792 par sms karein.",1,roman_ur,bisp_spoof
+"Your UBL OTP for online transaction is 60478272. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your NayaPay OTP for online transaction is 96776218. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Easypaisa: aap ne successfully 50000 pkr transfer kar diye hain. Trx id: 28722369.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 2500 pkr transfer kar diye hain. Trx id: 59354959.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 100000 pkr transfer kar diye hain. Trx id: 89933112.",0,roman_ur,legit_banking
+"Salary of 5000 pkr has been credited to your HBL account. Thank you.",0,en,legit_banking
+"FBR ki taraf se apka Allied Bank account freeze kar diya gaya hai. Unblock karwane k liye abhi otp call karein.",1,roman_ur,wallet_block
+"Apka UBL ka account suspicious activity ki waja se block ho gaya hai. Abhi call karein 0326022960 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Your UBL OTP for online transaction is 87460017. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Easypaisa: aap ne successfully 10000 pkr transfer kar diye hain. Trx id: 88597868.",0,roman_ur,legit_banking
+"FBR ki taraf se apka MCB account freeze kar diya gaya hai. Unblock karwane k liye abhi otp rabta karein.",1,roman_ur,wallet_block
+"Your Easypaisa OTP for online transaction is 65529819. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Your UBL OTP for online transaction is 99696008. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"FBR ki taraf se apka Allied Bank account freeze kar diya gaya hai. Unblock karwane k liye abhi otp call karein.",1,roman_ur,wallet_block
+"Salary of 350 pkr has been credited to your MCB account. Thank you.",0,en,legit_banking
+"Easypaisa: aap ne successfully 100000 pkr transfer kar diye hain. Trx id: 82719077.",0,roman_ur,legit_banking
+"Moaziz sarif apka ehsaas program ki taraf se 2500 pkr ka inaam nikla hai. Taseeq k liye 0364141938 par details send karein.",1,roman_ur,bisp_spoof
+"Easypaisa: aap ne successfully 350 pkr transfer kar diye hain. Trx id: 62396922.",0,roman_ur,legit_banking
+"Aap k HBL account se 12500 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Moaziz sarif apka jeeto pakistan ki taraf se 350 pkr ka inaam nikla hai. Taseeq k liye 0360249209 par details send karein.",1,roman_ur,bisp_spoof
+"Aap ka MCB debit card ATM par use hua hai. Amount: 2500 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Your HBL OTP for online transaction is 29473773. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Traffic police: apki gari ka e-challan generate ho gaya hai. Amount 10000 pkr. Akhri tareekh se pehle psca app k zariye pay karein.",0,roman_ur,legit_banking
+"Aap k MCB account se 12500 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Apka JazzCash ka account verification na hone ki waja se block ho gaya hai. Abhi rabta karein 0381737561 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"FBR ki taraf se apka Allied Bank account freeze kar diya gaya hai. Unblock karwane k liye abhi otp details send karein.",1,roman_ur,wallet_block
+"Easypaisa: aap ne successfully 10000 pkr transfer kar diye hain. Trx id: 59855907.",0,roman_ur,legit_banking
+"Salary of 100000 pkr has been credited to your Easypaisa account. Thank you.",0,en,legit_banking
+"Easypaisa: aap ne successfully 2500 pkr transfer kar diye hain. Trx id: 19544434.",0,roman_ur,legit_banking
+"Apka MCB ka account KYC update na hone ki waja se block ho gaya hai. Abhi otp bataen 0312954958 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Apka State Bank ka account verification na hone ki waja se block ho gaya hai. Abhi sms karein 0391538432 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
+"Moaziz sarif apka benazir income support ki taraf se 12500 pkr ka inaam nikla hai. Taseeq k liye 0360376337 par details send karein.",1,roman_ur,bisp_spoof
+"Aap ka State Bank debit card ATM par use hua hai. Amount: 50000 pkr. Agar yeh aap ne nahi kiya toh helpline par call karein.",0,roman_ur,legit_banking
+"Your HBL OTP for online transaction is 70845784. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Easypaisa: aap ne successfully 12500 pkr transfer kar diye hain. Trx id: 82145008.",0,roman_ur,legit_banking
+"Dear consumer apka is mahine ka Sui Gas ka bill 50000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Moaziz sarif apka bisp ki taraf se 350 pkr ka inaam nikla hai. Taseeq k liye 0346424790 par otp bataen.",1,roman_ur,bisp_spoof
+"Your JazzCash OTP for online transaction is 21846997. Do not share this OTP with anyone not even bank staff.",0,en,legit_banking
+"Apka HBL account hack hone ka khatra hai. Apna password change karne k liye abhi is number par otp bataen.",1,roman_ur,otp_phishing
+"Dear customer apke NayaPay account me 100000 pkr deposit hue hain. Available balance: 100000 pkr.",0,en,legit_banking
+"FBR ki taraf se apka State Bank account freeze kar diya gaya hai. Unblock karwane k liye abhi otp sms karein.",1,roman_ur,wallet_block
+"Dear consumer apka is mahine ka IESCO ka bill 50000 pkr hai. Due date guzarne se pehle ada karein.",0,roman_ur,legit_banking
+"Mubarak ho! Inaam ghar main apka 350 ka inam lga hai. Apna inam hasil karne k liye apna UBL pin is number par send karein.",1,roman_ur,bisp_spoof
+"Mubarak ho! Ehsaas program main apka 2500 ka inam lga hai. Apna inam hasil karne k liye apna Easypaisa pin is number par send karein.",1,roman_ur,bisp_spoof
+"FBR ki taraf se apka Meezan Bank account freeze kar diya gaya hai. Unblock karwane k liye abhi otp rabta karein.",1,roman_ur,wallet_block
+"Aap k UBL account se 2500 pkr ki deduction hui hai tax ki madd mein.",0,roman_ur,legit_banking
+"Easypaisa: aap ne successfully 350 pkr transfer kar diye hain. Trx id: 72367361.",0,roman_ur,legit_banking
+"Apka SadaPay ka account KYC update na hone ki waja se block ho gaya hai. Abhi call karein 0380909208 par warna account hamesha k liye band ho jaye ga.",1,roman_ur,otp_phishing
