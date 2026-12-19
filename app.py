@@ -1,0 +1,1212 @@
+"""
+app.py  —  FraudResponse Desk
+Bilingual (English | اردو | Roman Urdu) digital fraud prevention platform for Pakistan.
+
+Run:  streamlit run app.py
+"""
+
+import os
+import sys
+import json
+import time
+import uuid
+from pathlib import Path
+from datetime import datetime, timezone
+
+import streamlit as st
+import pandas as pd
+import plotly.graph_objects as go
+
+BASE_DIR = Path(__file__).parent
+sys.path.insert(0, str(BASE_DIR))
+
+# Backend imports
+from backend.agent_pipeline import run_pipeline
+from backend.database import (
+    init_db, get_incident_by_ref, get_all_incidents,
+    update_incident_status, get_kpi_metrics,
+    authenticate_user, get_audit_logs, verify_audit_chain,
+)
+from backend.security import sanitize_input
+
+# ─────────────────────────────────────────────────────────────────────────────
+# PAGE CONFIG  (must be first Streamlit call)
+# ─────────────────────────────────────────────────────────────────────────────
+st.set_page_config(
+    page_title="FraudResponse Desk | Pakistan",
+    page_icon="🛡️",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
+
+# ─────────────────────────────────────────────────────────────────────────────
+# GLOBAL CSS
+# ─────────────────────────────────────────────────────────────────────────────
+st.markdown("""
+<style>
+/* ── Global ── */
+html, body, [class*="css"] { font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+/* ── Hero header ── */
+.hero-header {
+    background: linear-gradient(135deg, #1A1A2E 0%, #C0392B 100%);
+    border-radius: 14px;
+    padding: 28px 36px;
+    margin-bottom: 20px;
+    color: white;
+}
+.hero-header h1 { font-size: 2.1rem; margin: 0 0 4px 0; font-weight: 800; }
+.hero-header p  { font-size: 1.0rem; margin: 0; opacity: 0.88; }
+
+/* ── Risk badges ── */
+.badge-critical { background:#C0392B; color:#fff; padding:5px 14px; border-radius:20px; font-weight:700; font-size:0.95rem; }
+.badge-high     { background:#E67E22; color:#fff; padding:5px 14px; border-radius:20px; font-weight:700; font-size:0.95rem; }
+.badge-medium   { background:#F1C40F; color:#1A1A2E; padding:5px 14px; border-radius:20px; font-weight:700; font-size:0.95rem; }
+.badge-low      { background:#27AE60; color:#fff; padding:5px 14px; border-radius:20px; font-weight:700; font-size:0.95rem; }
+.badge-safe     { background:#2ECC71; color:#fff; padding:5px 14px; border-radius:20px; font-weight:700; font-size:0.95rem; }
+
+/* ── Info cards ── */
+.info-card {
+    background: #F4F6F8;
+    border-left: 4px solid #C0392B;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 10px 0;
+}
+.warn-card {
+    background: #FFF3CD;
+    border-left: 4px solid #F39C12;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 10px 0;
+}
+.success-card {
+    background: #D5F5E3;
+    border-left: 4px solid #27AE60;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 10px 0;
+}
+.danger-card {
+    background: #FADBD8;
+    border-left: 4px solid #C0392B;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 10px 0;
+}
+
+/* ── KPI cards ── */
+.kpi-card {
+    background: white;
+    border: 1px solid #E0E0E0;
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+}
+.kpi-number { font-size: 2.4rem; font-weight: 800; color: #C0392B; }
+.kpi-label  { font-size: 0.85rem; color: #555; margin-top: 2px; }
+
+/* ── Checklist items ── */
+.check-done { color: #27AE60; font-weight: 600; }
+.check-todo { color: #888; }
+
+/* ── Urdu RTL ── */
+.urdu-text { direction: rtl; text-align: right; font-size: 1.05rem; line-height: 1.8; }
+
+/* ── Tab styling ── */
+div[data-testid="stTabs"] button {
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 20px;
+}
+
+/* ── Evidence packet ── */
+.evidence-box {
+    background: #0D1117;
+    color: #58D68D;
+    font-family: 'Courier New', monospace;
+    font-size: 0.78rem;
+    padding: 16px;
+    border-radius: 8px;
+    max-height: 320px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+/* ── Responsive on mobile ── */
+@media (max-width: 768px) {
+    .hero-header h1 { font-size: 1.5rem; }
+    .kpi-number { font-size: 1.8rem; }
+}
+</style>
+""", unsafe_allow_html=True)
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LOCALIZATION STRINGS
+# ─────────────────────────────────────────────────────────────────────────────
+I18N = {
+    "en": {
+        "title":         "🛡️ FraudResponse Desk",
+        "subtitle":      "Pakistan's Digital Fraud Prevention, Detection & Evidence Platform",
+        "tab_scanner":   "🔍 Fraud Scanner",
+        "tab_panic":     "🚨 1-Click Panic Mode",
+        "tab_tracker":   "📋 Case Tracker",
+        "tab_admin":     "🔐 Admin Portal",
+        "scan_title":    "Paste Suspicious Message / Link",
+        "scan_btn":      "🔍 Analyze for Fraud",
+        "sample_title":  "Try a Sample Scam",
+        "download_btn":  "⬇️ Download Evidence Packet",
+        "risk_score":    "Hybrid Risk Score",
+        "ml_score":      "ML Probability",
+        "url_score":     "URL Risk Score",
+        "red_flags":     "🚩 Red Flags Detected",
+        "containment":   "🛡️ Containment Steps",
+        "pii_summary":   "🔒 PII Redaction Summary",
+        "injection_warn":"⚠️ Prompt Injection Attempt Blocked",
+        "safe_msg":      "✅ This message appears SAFE. No significant fraud signals detected.",
+        "lang_en":       "English",
+        "lang_ur":       "اردو",
+        "lang_rom":      "Roman Urdu",
+    },
+    "ur": {
+        "title":         "🛡️ فراڈ رسپانس ڈیسک",
+        "subtitle":      "پاکستان کا ڈیجیٹل فراڈ روک تھام، شناخت اور ثبوت پلیٹ فارم",
+        "tab_scanner":   "🔍 فراڈ اسکینر",
+        "tab_panic":     "🚨 ہنگامی موڈ",
+        "tab_tracker":   "📋 کیس ٹریکر",
+        "tab_admin":     "🔐 ایڈمن پورٹل",
+        "scan_title":    "مشکوک پیغام یا لنک یہاں چسپاں کریں",
+        "scan_btn":      "🔍 فراڈ کی جانچ کریں",
+        "sample_title":  "نمونہ گھوٹالہ آزمائیں",
+        "download_btn":  "⬇️ ثبوت پیکٹ ڈاؤن لوڈ کریں",
+        "risk_score":    "خطرے کا مجموعی اسکور",
+        "ml_score":      "ML امکان",
+        "url_score":     "URL خطرے کا اسکور",
+        "red_flags":     "🚩 خطرے کی علامات",
+        "containment":   "🛡️ حفاظتی اقدامات",
+        "pii_summary":   "🔒 ذاتی معلومات کی چھپائی",
+        "injection_warn":"⚠️ خطرناک کمانڈ بلاک کی گئی",
+        "safe_msg":      "✅ یہ پیغام محفوظ لگتا ہے۔ کوئی بڑا خطرہ نہیں ملا۔",
+        "lang_en":       "English",
+        "lang_ur":       "اردو",
+        "lang_rom":      "Roman Urdu",
+    },
+    "roman_ur": {
+        "title":         "🛡️ FraudResponse Desk",
+        "subtitle":      "Pakistan ka Digital Fraud Prevention, Detection aur Evidence Platform",
+        "tab_scanner":   "🔍 Fraud Scanner",
+        "tab_panic":     "🚨 Panic Mode",
+        "tab_tracker":   "📋 Case Tracker",
+        "tab_admin":     "🔐 Admin Portal",
+        "scan_title":    "Mashkook Message ya Link Yahan Paste Karein",
+        "scan_btn":      "🔍 Fraud Check Karein",
+        "sample_title":  "Sample Scam Azmayen",
+        "download_btn":  "⬇️ Evidence Packet Download Karein",
+        "risk_score":    "Hybrid Risk Score",
+        "ml_score":      "ML Ehtimal",
+        "url_score":     "URL Khatra Score",
+        "red_flags":     "🚩 Khatray Ki Nishaniyan",
+        "containment":   "🛡️ Hifazati Iqdamat",
+        "pii_summary":   "🔒 Zaati Malomat Ki Chupayi",
+        "injection_warn":"⚠️ Khatarnak Command Block Ho Gayi",
+        "safe_msg":      "✅ Yeh message safe lagta hai. Koi bara khatra nahi mila.",
+        "lang_en":       "English",
+        "lang_ur":       "اردو",
+        "lang_rom":      "Roman Urdu",
+    },
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SAMPLE SCAM MESSAGES
+# ─────────────────────────────────────────────────────────────────────────────
+SAMPLE_SCAMS = {
+    "🇬🇧 OTP Phishing (EN)": (
+        "URGENT: Your JazzCash account has been blocked due to suspicious activity. "
+        "Send OTP 7823 to 03001234567 immediately to restore access or your wallet "
+        "will be permanently closed. Click: http://jazzcash-verify.xyz/restore",
+        "en"
+    ),
+    "🇵🇰 Wallet Block (UR)": (
+        "آپ کی Easypaisa والٹ معطل ہو گئی ہے۔ 24 گھنٹے میں http://easypaisa.top پر جا کر "
+        "اپنا CNIC 35201-1234567-9 اور OTP 4421 درج کریں ورنہ رقم ضائع ہو جائے گی۔",
+        "ur"
+    ),
+    "🇵🇰 BISP Spoof (Roman Ur)": (
+        "BISP Kafaalat: Aapka 9000 rupay ka inaim ready hai. Fauri tasdeeq ke liye "
+        "CNIC 42101-9876543-2 aur mobile number 03451234567 bhejein 8171 par. "
+        "Warna payment cancel ho jayegi.",
+        "roman_ur"
+    ),
+    "⚡ Utility Scam (EN)": (
+        "WAPDA ALERT: Your electricity connection will be DISCONNECTED within 2 hours "
+        "due to unpaid bill of PKR 3,500. Pay NOW at http://wapda-pay.xyz or call "
+        "0300-9999999 to avoid disconnection.",
+        "en"
+    ),
+    "💼 Job Scam (Roman Ur)": (
+        "Online job available: Ghar baithe 50,000 rupay kamayein. Registration ke liye "
+        "2000 rupay JazzCash par 03121234567 ko bhejein. No experience needed. "
+        "Ref: http://job-pk.xyz/register",
+        "roman_ur"
+    ),
+    "📲 SIM Swap (EN)": (
+        "Jazz: Your SIM swap request has been received. If this was not you, IMMEDIATELY "
+        "share OTP code 5577 to our agent at 03009876543 to cancel the request and "
+        "protect your number.",
+        "en"
+    ),
+}
+
+LEGIT_SAMPLES = {
+    "✅ Legit Bank SMS (EN)": (
+        "HBL: Your account ending 4521 has been credited with PKR 85,000 (Salary). "
+        "Available balance: PKR 92,340. If not recognized, call 111-111-425.",
+        "en"
+    ),
+    "✅ Legit OTP (UR)": (
+        "آپ کا HBL انٹرنیٹ بینکنگ OTP 7823 ہے۔ 5 منٹ کے لیے درست ہے۔ "
+        "کسی کے ساتھ شیئر نہ کریں۔",
+        "ur"
+    ),
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SESSION STATE INIT
+# ─────────────────────────────────────────────────────────────────────────────
+def _init_session():
+    defaults = {
+        "language": "en",
+        "scan_result": None,
+        "panic_checks": {},
+        "admin_authenticated": False,
+        "admin_user": None,
+        "session_id": str(uuid.uuid4())[:12],
+    }
+    for k, v in defaults.items():
+        if k not in st.session_state:
+            st.session_state[k] = v
+
+_init_session()
+init_db()
+
+# ─────────────────────────────────────────────────────────────────────────────
+# HELPERS
+# ─────────────────────────────────────────────────────────────────────────────
+def t(key: str) -> str:
+    """Translate a key to the current language."""
+    lang = st.session_state.get("language", "en")
+    return I18N.get(lang, I18N["en"]).get(key, key)
+
+
+def _risk_badge(level: str) -> str:
+    css = {
+        "CRITICAL": "badge-critical",
+        "HIGH":     "badge-high",
+        "MEDIUM":   "badge-medium",
+        "LOW":      "badge-low",
+        "SAFE":     "badge-safe",
+    }.get(level, "badge-low")
+    return f'<span class="{css}">{level}</span>'
+
+
+def _gauge_chart(score: float, title: str) -> go.Figure:
+    """Plotly gauge chart for risk score display."""
+    color = (
+        "#C0392B" if score >= 80 else
+        "#E67E22" if score >= 60 else
+        "#F1C40F" if score >= 35 else
+        "#27AE60"
+    )
+    fig = go.Figure(go.Indicator(
+        mode="gauge+number",
+        value=score,
+        domain={"x": [0, 1], "y": [0, 1]},
+        title={"text": title, "font": {"size": 14, "color": "#1A1A2E"}},
+        number={"suffix": "/100", "font": {"size": 26, "color": color}},
+        gauge={
+            "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": "#555"},
+            "bar": {"color": color},
+            "bgcolor": "white",
+            "borderwidth": 1,
+            "bordercolor": "#CCC",
+            "steps": [
+                {"range": [0, 35],  "color": "#D5F5E3"},
+                {"range": [35, 60], "color": "#FEF9E7"},
+                {"range": [60, 80], "color": "#FDEBD0"},
+                {"range": [80, 100],"color": "#FADBD8"},
+            ],
+            "threshold": {
+                "line": {"color": "#1A1A2E", "width": 3},
+                "thickness": 0.8,
+                "value": score,
+            },
+        },
+    ))
+    fig.update_layout(
+        height=200,
+        margin=dict(l=20, r=20, t=30, b=10),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+    )
+    return fig
+
+
+def _bar_chart(ml_score: float, url_score: float) -> go.Figure:
+    """Side-by-side bar for ML vs URL score."""
+    fig = go.Figure(data=[
+        go.Bar(
+            name="ML Model",
+            x=["ML Probability", "URL Risk Score"],
+            y=[ml_score, url_score],
+            marker_color=["#2980B9", "#C0392B"],
+            text=[f"{ml_score:.1f}", f"{url_score:.1f}"],
+            textposition="outside",
+        )
+    ])
+    fig.update_layout(
+        height=200,
+        margin=dict(l=10, r=10, t=20, b=10),
+        yaxis=dict(range=[0, 110]),
+        showlegend=False,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="#F9FAFB",
+    )
+    return fig
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# HERO HEADER
+# ─────────────────────────────────────────────────────────────────────────────
+st.markdown(f"""
+<div class="hero-header">
+  <h1>{t('title')}</h1>
+  <p>{t('subtitle')}</p>
+</div>
+""", unsafe_allow_html=True)
+
+# Language switcher row
+col_lang1, col_lang2, col_lang3, col_spacer = st.columns([1, 1, 1, 6])
+with col_lang1:
+    if st.button("🇬🇧 English", use_container_width=True,
+                 type="primary" if st.session_state.language == "en" else "secondary"):
+        st.session_state.language = "en"
+        st.rerun()
+with col_lang2:
+    if st.button("🇵🇰 اردو", use_container_width=True,
+                 type="primary" if st.session_state.language == "ur" else "secondary"):
+        st.session_state.language = "ur"
+        st.rerun()
+with col_lang3:
+    if st.button("Roman Ur", use_container_width=True,
+                 type="primary" if st.session_state.language == "roman_ur" else "secondary"):
+        st.session_state.language = "roman_ur"
+        st.rerun()
+
+st.markdown("---")
+
+# ─────────────────────────────────────────────────────────────────────────────
+# TABS
+# ─────────────────────────────────────────────────────────────────────────────
+tab1, tab2, tab3, tab4 = st.tabs([
+    t("tab_scanner"),
+    t("tab_panic"),
+    t("tab_tracker"),
+    t("tab_admin"),
+])
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# TAB 1 — FRAUD SCANNER & DETECTION
+# ═══════════════════════════════════════════════════════════════════════════
+with tab1:
+    st.subheader(t("scan_title"))
+
+    # ── Sample scam buttons ──────────────────────────────────────────────
+    with st.expander(f"📋 {t('sample_title')}", expanded=False):
+        st.caption("⚠️ These are realistic scam examples for testing only.")
+        st.markdown("**Scam Samples:**")
+        scam_cols = st.columns(3)
+        scam_items = list(SAMPLE_SCAMS.items())
+        for i, (label, (text, lang)) in enumerate(scam_items):
+            with scam_cols[i % 3]:
+                if st.button(label, key=f"sample_{i}", use_container_width=True):
+                    st.session_state["prefill_text"] = text
+                    st.session_state["prefill_lang"] = lang
+                    st.rerun()
+
+        st.markdown("**Legitimate Samples (should score LOW/SAFE):**")
+        legit_cols = st.columns(2)
+        legit_items = list(LEGIT_SAMPLES.items())
+        for i, (label, (text, lang)) in enumerate(legit_items):
+            with legit_cols[i % 2]:
+                if st.button(label, key=f"legit_{i}", use_container_width=True):
+                    st.session_state["prefill_text"] = text
+                    st.session_state["prefill_lang"] = lang
+                    st.rerun()
+
+    # ── Text input ──────────────────────────────────────────────────────
+    prefill = st.session_state.pop("prefill_text", "")
+    prefill_lang = st.session_state.pop("prefill_lang", st.session_state.language)
+    if prefill_lang != st.session_state.language:
+        st.session_state.language = prefill_lang
+
+    user_input = st.text_area(
+        label="Message Input",
+        value=prefill,
+        height=140,
+        max_chars=2000,
+        placeholder=(
+            "Paste suspicious SMS, WhatsApp message, email, or link here…\n"
+            "مشکوک SMS، WhatsApp پیغام، ای میل یا لنک یہاں چسپاں کریں…"
+        ),
+        label_visibility="collapsed",
+    )
+
+    col_btn, col_char = st.columns([2, 8])
+    with col_btn:
+        analyze_clicked = st.button(
+            t("scan_btn"), type="primary",
+            use_container_width=True, key="analyze_btn"
+        )
+    with col_char:
+        st.caption(f"{len(user_input)}/2000 characters")
+
+    # ── Run pipeline ─────────────────────────────────────────────────────
+    if analyze_clicked:
+        if not user_input.strip():
+            st.warning("Please paste a message to analyze.")
+        else:
+            with st.spinner("🔍 Running 6-step fraud detection pipeline…"):
+                result = run_pipeline(
+                    raw_text=user_input,
+                    language=st.session_state.language,
+                    session_id=st.session_state.session_id,
+                )
+            st.session_state.scan_result = result
+
+    # ── Display results ───────────────────────────────────────────────────
+    result = st.session_state.get("scan_result")
+    if result:
+        if result.get("rate_limited"):
+            st.error("⏱️ Rate limit reached. Please wait 60 seconds before scanning again.")
+            st.stop()
+
+        hybrid_score = result.get("hybrid_score", 0)
+        risk_level   = result.get("risk_level", "LOW")
+        ml_result    = result.get("ml_result", {})
+        url_analysis = result.get("url_analysis", {})
+        agent_resp   = result.get("agent_response", {})
+        masked_text  = result.get("masked_text", "")
+        redact_sum   = result.get("redaction_summary", {})
+        is_injection = result.get("prompt_injection_detected", False)
+        case_ref     = result.get("case_ref", "N/A")
+        evidence_pkt = result.get("evidence_packet", "")
+        pipeline_src = result.get("pipeline_source", "rule_based")
+
+        st.markdown("---")
+
+        # ── Prompt injection alert ───────────────────────────────────────
+        if is_injection:
+            st.markdown(f"""
+            <div class="danger-card">
+            <strong>{t('injection_warn')}</strong><br>
+            This message contains instructions attempting to hijack the AI system.
+            The injection was blocked and the scan continued safely.<br>
+            <small>Detail: {result.get('injection_detail', '')[:80]}</small>
+            </div>
+            """, unsafe_allow_html=True)
+
+        # ── Case reference ───────────────────────────────────────────────
+        st.markdown(f"""
+        <div class="info-card">
+        📁 <strong>Case Reference:</strong> <code>{case_ref}</code> &nbsp;|&nbsp;
+        🤖 <strong>Pipeline:</strong> {'Groq LLM' if pipeline_src == 'groq_llm' else 'Rule-Based Fallback'}
+        </div>
+        """, unsafe_allow_html=True)
+
+        # ── Verdict banner ───────────────────────────────────────────────
+        if hybrid_score >= 50:
+            st.markdown(f"""
+            <div class="danger-card" style="text-align:center; padding:20px;">
+            <span style="font-size:1.5rem; font-weight:800;">
+            🚨 FRAUD / SCAM DETECTED &nbsp;{_risk_badge(risk_level)}
+            </span><br>
+            <span style="font-size:0.9rem;">
+            Confidence: {hybrid_score:.1f}/100 &nbsp;|&nbsp;
+            Detected scam type: <strong>{agent_resp.get('detected_scam_type', 'N/A')}</strong>
+            </span>
+            </div>
+            """, unsafe_allow_html=True)
+        else:
+            st.markdown(f"""
+            <div class="success-card" style="text-align:center; padding:20px;">
+            <span style="font-size:1.3rem; font-weight:700;">
+            {t('safe_msg')} &nbsp;{_risk_badge(risk_level)}
+            </span><br>
+            <span style="font-size:0.9rem;">Score: {hybrid_score:.1f}/100</span>
+            </div>
+            """, unsafe_allow_html=True)
+
+        # ── Score gauges ─────────────────────────────────────────────────
+        st.markdown("#### 📊 Risk Score Breakdown")
+        gcol1, gcol2, gcol3 = st.columns(3)
+        with gcol1:
+            st.plotly_chart(
+                _gauge_chart(hybrid_score, t("risk_score")),
+                use_container_width=True, config={"displayModeBar": False}
+            )
+        with gcol2:
+            ml_prob = ml_result.get("probability", 0)
+            st.plotly_chart(
+                _gauge_chart(ml_prob, t("ml_score")),
+                use_container_width=True, config={"displayModeBar": False}
+            )
+        with gcol3:
+            url_risk = url_analysis.get("max_url_risk_score", 0)
+            st.plotly_chart(
+                _gauge_chart(url_risk, t("url_score")),
+                use_container_width=True, config={"displayModeBar": False}
+            )
+
+        # ── Red flags + containment ──────────────────────────────────────
+        col_flags, col_steps = st.columns(2)
+        with col_flags:
+            st.markdown(f"**{t('red_flags')}**")
+            ml_drivers = ml_result.get("risk_drivers", [])
+            agent_flags = agent_resp.get("red_flags", [])
+            all_flags = list(dict.fromkeys(ml_drivers + agent_flags))  # deduplicate
+            for flag in all_flags[:10]:
+                st.markdown(f"- {flag}")
+
+            # URL analysis details
+            if url_analysis.get("any_suspicious"):
+                st.markdown("**🔗 URL Analysis:**")
+                for ur in url_analysis.get("url_results", []):
+                    lvl = ur.get("risk_level", "SAFE")
+                    st.markdown(
+                        f"- `{ur['url'][:60]}` → {_risk_badge(lvl)}",
+                        unsafe_allow_html=True
+                    )
+                    for f in ur.get("flags", [])[:3]:
+                        st.caption(f"  &nbsp;&nbsp;{f}")
+
+        with col_steps:
+            st.markdown(f"**{t('containment')}**")
+            containment = agent_resp.get("containment_steps", [])
+            for step in containment:
+                st.markdown(f"{step}")
+
+            escalation = agent_resp.get("escalation_steps", [])
+            if escalation:
+                st.markdown("**🏛️ Escalation Pathway:**")
+                for step in escalation:
+                    st.markdown(f"{step}")
+
+        # ── PII Redaction Summary ────────────────────────────────────────
+        st.markdown(f"**{t('pii_summary')}**")
+        if redact_sum:
+            pii_col1, pii_col2 = st.columns([2, 3])
+            with pii_col1:
+                st.markdown("""<div class="success-card">""", unsafe_allow_html=True)
+                for ptype, count in redact_sum.items():
+                    st.markdown(f"✅ **{ptype.upper()}**: {count} instance(s) redacted before AI processing")
+                st.markdown("""</div>""", unsafe_allow_html=True)
+            with pii_col2:
+                st.caption("🔒 Masked message sent to AI (safe preview):")
+                st.code(masked_text[:300] + ("…" if len(masked_text) > 300 else ""), language=None)
+        else:
+            st.markdown("""<div class="success-card">🔒 No PII detected in message.</div>""",
+                        unsafe_allow_html=True)
+
+        # ── AI confidence explanation ────────────────────────────────────
+        conf_exp = agent_resp.get("confidence_explanation", "")
+        if conf_exp:
+            st.info(f"🤖 **AI Analysis:** {conf_exp}")
+
+        # ── Evidence packet download ─────────────────────────────────────
+        st.markdown("---")
+        st.markdown("#### 📄 Complaint Evidence Packet")
+        col_dl, col_prev = st.columns([1, 3])
+        with col_dl:
+            st.download_button(
+                label=t("download_btn"),
+                data=evidence_pkt.encode("utf-8"),
+                file_name=f"{case_ref}_evidence.txt",
+                mime="text/plain",
+                type="primary",
+                use_container_width=True,
+            )
+        with col_prev:
+            with st.expander("👁️ Preview Evidence Packet"):
+                st.markdown(
+                    f'<div class="evidence-box">{evidence_pkt[:2000]}</div>',
+                    unsafe_allow_html=True
+                )
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# TAB 2 — 1-CLICK PANIC MODE
+# ═══════════════════════════════════════════════════════════════════════════
+with tab2:
+    lang = st.session_state.language
+
+    if lang == "ur":
+        st.markdown('<div class="urdu-text">', unsafe_allow_html=True)
+        st.subheader("🚨 ہنگامی موڈ — پہلے 30 منٹ")
+        st.markdown("اگر آپ ابھی فراڈ کا شکار ہوئے ہیں، تو یہ اقدامات فوری اٹھائیں:")
+        st.markdown('</div>', unsafe_allow_html=True)
+    elif lang == "roman_ur":
+        st.subheader("🚨 Panic Mode — Pehle 30 Minute")
+        st.markdown("Agar aap abhi fraud ka shikar hue hain, yeh iqdamat fauran uthayen:")
+    else:
+        st.subheader("🚨 1-Click Panic Mode — First 30 Minutes")
+        st.markdown(
+            "If you have been defrauded **right now**, follow these steps immediately. "
+            "Every minute counts."
+        )
+
+    st.markdown("""
+    <div class="danger-card">
+    <strong>⏰ Time-Critical Actions:</strong> The first 30 minutes determine whether
+    you can recover lost funds. Banks can reverse transactions only if reported quickly.
+    </div>
+    """, unsafe_allow_html=True)
+
+    # ── Panic incident details ───────────────────────────────────────────
+    with st.form("panic_form"):
+        st.markdown("**Briefly describe what happened (optional — for your records):**")
+        panic_desc = st.text_area(
+            "Incident description",
+            placeholder="e.g. I shared an OTP with someone claiming to be from HBL…",
+            height=80,
+            label_visibility="collapsed",
+        )
+        panic_amount = st.text_input(
+            "Approximate amount at risk (PKR)",
+            placeholder="e.g. 25000"
+        )
+        panic_submitted = st.form_submit_button("🚨 Generate Emergency Incident Report", type="primary")
+
+    if panic_submitted:
+        panic_case = f"PANIC-{datetime.now(timezone.utc).year}-{uuid.uuid4().hex[:6].upper()}"
+        st.session_state["panic_case_ref"] = panic_case
+        st.success(f"✅ Emergency case created: **{panic_case}** — Follow the steps below immediately.")
+
+    # ── Checklist ────────────────────────────────────────────────────────
+    st.markdown("---")
+    st.markdown("### 📋 Emergency Containment Checklist")
+
+    PANIC_STEPS = [
+        {
+            "id": "bank_freeze",
+            "icon": "🏦",
+            "title": "STEP 1 — Freeze Your Bank / Wallet Account",
+            "ur_title": "قدم 1 — بینک / والٹ فریز کریں",
+            "rom_title": "Step 1 — Bank / Wallet Freeze Karein",
+            "details": [
+                "📞 HBL: 111-111-425",
+                "📞 UBL: 111-825-888",
+                "📞 Bank Alfalah: 111-225-111",
+                "📞 MCB: 111-000-622",
+                "📞 Meezan Bank: 111-331-331",
+                "📞 JazzCash: 051-111-522-522",
+                "📞 Easypaisa: 0311-1111125",
+                "💡 Say: 'I am a fraud victim, please freeze my account immediately'",
+            ],
+            "critical": True,
+        },
+        {
+            "id": "sim_block",
+            "icon": "📲",
+            "title": "STEP 2 — Block Your SIM / Telco Account",
+            "ur_title": "قدم 2 — اپنا سم بلاک کریں",
+            "rom_title": "Step 2 — SIM Block Karein",
+            "details": [
+                "📞 Jazz: 111",
+                "📞 Telenor: 345",
+                "📞 Ufone: 333",
+                "📞 Zong: 310",
+                "📞 SCOM: 7777",
+                "💡 If SIM is swapped: Visit telco franchise with CNIC immediately",
+            ],
+            "critical": True,
+        },
+        {
+            "id": "device_lockdown",
+            "icon": "🔐",
+            "title": "STEP 3 — Device & Account Lockdown",
+            "ur_title": "قدم 3 — آلہ اور اکاؤنٹ لاک کریں",
+            "rom_title": "Step 3 — Device aur Account Lock Karein",
+            "details": [
+                "🔑 Change all banking app PINs and passwords immediately",
+                "📱 Enable 2FA on all financial apps",
+                "🛑 Log out all sessions on banking apps",
+                "📧 Change email password linked to banking accounts",
+                "💡 If device is compromised: perform factory reset",
+            ],
+            "critical": False,
+        },
+        {
+            "id": "pta_complaint",
+            "icon": "🏛️",
+            "title": "STEP 4 — File PTA Complaint",
+            "ur_title": "قدم 4 — پی ٹی اے میں شکایت درج کریں",
+            "rom_title": "Step 4 — PTA Complaint Darj Karein",
+            "details": [
+                "🌐 Portal: complaints.pta.gov.pk",
+                "📞 Helpline: 0800-55055 (toll-free, 24/7)",
+                "📋 Report the fraudulent phone number and message",
+                "💡 PTA can block scam numbers within hours",
+            ],
+            "critical": False,
+        },
+        {
+            "id": "fia_complaint",
+            "icon": "⚖️",
+            "title": "STEP 5 — File FIA / NCCIA Cybercrime Report",
+            "ur_title": "قدم 5 — ایف آئی اے سائبر کرائم رپورٹ",
+            "rom_title": "Step 5 — FIA Cybercrime Report Karein",
+            "details": [
+                "🌐 Online: complaint.fia.gov.pk",
+                "📞 Helpline: 051-9106384",
+                "📧 Email: complaints@fia.gov.pk",
+                "🏢 Visit: FIA Cybercrime Wing (nearest city)",
+                "📄 Bring: CNIC, screenshots, transaction proof, case reference number",
+            ],
+            "critical": False,
+        },
+    ]
+
+    for step in PANIC_STEPS:
+        step_id = step["id"]
+        done = st.session_state.panic_checks.get(step_id, False)
+
+        if lang == "ur":
+            title_display = step["ur_title"]
+        elif lang == "roman_ur":
+            title_display = step["rom_title"]
+        else:
+            title_display = step["title"]
+
+        with st.expander(
+            f"{'✅' if done else step['icon']} {title_display} {'← **DO THIS NOW**' if step['critical'] and not done else ''}",
+            expanded=not done and step["critical"],
+        ):
+            for detail in step["details"]:
+                st.markdown(f"&nbsp;&nbsp;{detail}")
+
+            checked = st.checkbox(
+                "✅ Completed this step",
+                value=done,
+                key=f"panic_check_{step_id}",
+            )
+            if checked != done:
+                st.session_state.panic_checks[step_id] = checked
+                st.rerun()
+
+    # ── Progress bar ──────────────────────────────────────────────────────
+    total = len(PANIC_STEPS)
+    done_count = sum(1 for s in PANIC_STEPS if st.session_state.panic_checks.get(s["id"], False))
+    pct = done_count / total
+
+    st.markdown("---")
+    st.markdown(f"### 📈 Containment Progress: {done_count}/{total} steps completed")
+    st.progress(pct)
+
+    if done_count == total:
+        st.balloons()
+        st.markdown("""
+        <div class="success-card">
+        <strong>🎉 All containment steps completed!</strong><br>
+        You have done everything possible to limit the damage.
+        Keep all case reference numbers and transaction records for FIA filing.
+        </div>
+        """, unsafe_allow_html=True)
+    elif done_count >= 2:
+        st.markdown("""
+        <div class="warn-card">
+        ⚡ <strong>Good progress</strong> — please complete remaining steps as soon as possible.
+        </div>
+        """, unsafe_allow_html=True)
+
+    # ── Emergency incident packet download ───────────────────────────────
+    if "panic_case_ref" in st.session_state:
+        pcase = st.session_state["panic_case_ref"]
+        completed = [s["title"] for s in PANIC_STEPS
+                     if st.session_state.panic_checks.get(s["id"], False)]
+        pending   = [s["title"] for s in PANIC_STEPS
+                     if not st.session_state.panic_checks.get(s["id"], False)]
+        ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+
+        panic_packet = f"""
+FRAUDRESPONSE DESK — EMERGENCY INCIDENT PACKET
+===============================================
+Case Reference : {pcase}
+Generated At   : {ts} UTC
+
+COMPLETED STEPS:
+{chr(10).join('  ✅ ' + s for s in completed) or '  None yet'}
+
+PENDING STEPS:
+{chr(10).join('  ⏳ ' + s for s in pending) or '  All done!'}
+
+EMERGENCY CONTACTS:
+  HBL: 111-111-425  |  UBL: 111-825-888
+  JazzCash: 051-111-522-522
+  Jazz: 111  |  Telenor: 345  |  Ufone: 333
+  PTA: 0800-55055 (toll-free)
+  FIA: complaint.fia.gov.pk | 051-9106384
+
+This packet is for your personal records and law enforcement use.
+FraudResponse Desk — Built for Pakistan
+"""
+        st.download_button(
+            label="⬇️ Download Emergency Incident Packet",
+            data=panic_packet.encode("utf-8"),
+            file_name=f"{pcase}_emergency.txt",
+            mime="text/plain",
+            type="primary",
+        )
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# TAB 3 — CASE TRACKER (User View)
+# ═══════════════════════════════════════════════════════════════════════════
+with tab3:
+    st.subheader("📋 Case Status Tracker")
+    st.markdown(
+        "Enter your Case Reference ID to check the current status of your reported incident. "
+        "Only your case data is shown — no other users' information is exposed."
+    )
+
+    with st.form("tracker_form"):
+        case_input = st.text_input(
+            "Case Reference ID",
+            placeholder="e.g. FRD-2026-AB12CD",
+            max_chars=25,
+        )
+        track_btn = st.form_submit_button("🔍 Look Up Case", type="primary")
+
+    if track_btn:
+        clean_ref = sanitize_input(case_input.strip().upper(), max_len=25)
+        if not clean_ref:
+            st.warning("Please enter a valid Case Reference ID.")
+        else:
+            incident = get_incident_by_ref(clean_ref)
+            if incident:
+                status = incident.get("status", "Open")
+                risk   = incident.get("risk_level", "N/A")
+                score  = incident.get("risk_score", 0)
+                ts     = incident.get("timestamp", "")
+
+                status_color = {
+                    "Open": "#E74C3C",
+                    "Under Review": "#F39C12",
+                    "Escalated": "#8E44AD",
+                    "Resolved": "#27AE60",
+                }.get(status, "#555")
+
+                st.markdown(f"""
+                <div style="background:#F4F6F8; border-radius:10px; padding:20px; margin-top:10px;">
+                  <h3>📁 Case: <code>{clean_ref}</code></h3>
+                  <table style="width:100%; font-size:1rem;">
+                    <tr><td><strong>Status</strong></td>
+                        <td><span style="color:{status_color}; font-weight:700;">{status}</span></td></tr>
+                    <tr><td><strong>Risk Level</strong></td>
+                        <td>{_risk_badge(risk)}</td></tr>
+                    <tr><td><strong>Risk Score</strong></td>
+                        <td>{score:.1f}/100</td></tr>
+                    <tr><td><strong>Scam Type</strong></td>
+                        <td>{incident.get('scam_type', 'N/A')}</td></tr>
+                    <tr><td><strong>Reported At</strong></td>
+                        <td>{ts[:19].replace('T',' ')} UTC</td></tr>
+                    <tr><td><strong>Language</strong></td>
+                        <td>{incident.get('language', 'N/A')}</td></tr>
+                  </table>
+                  {"<br><strong>Reviewer Notes:</strong> " + incident.get('reviewer_notes', '') if incident.get('reviewer_notes') else ''}
+                </div>
+                """, unsafe_allow_html=True)
+
+                if incident.get("evidence_packet"):
+                    st.download_button(
+                        label="⬇️ Re-download Evidence Packet",
+                        data=incident["evidence_packet"].encode("utf-8"),
+                        file_name=f"{clean_ref}_evidence.txt",
+                        mime="text/plain",
+                    )
+            else:
+                st.error(
+                    f"❌ Case `{clean_ref}` not found. "
+                    "Please check the reference ID from your evidence packet."
+                )
+
+    # ── Recent activity hint ──────────────────────────────────────────────
+    st.markdown("---")
+    st.caption(
+        "💡 Case reference IDs are found in your downloaded Evidence Packet "
+        "(format: FRD-YYYY-XXXXXX or PANIC-YYYY-XXXXXX)"
+    )
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# TAB 4 — ADMIN / SECURITY REVIEWER PORTAL
+# ═══════════════════════════════════════════════════════════════════════════
+with tab4:
+
+    # ── Authentication gate ───────────────────────────────────────────────
+    if not st.session_state.admin_authenticated:
+        st.subheader("🔐 Reviewer Login")
+        st.markdown("""
+        <div class="warn-card">
+        <strong>Demo credentials (documented — replace in production):</strong><br>
+        Username: <code>reviewer</code> &nbsp; Password: <code>Admin@Fraud2026</code>
+        </div>
+        """, unsafe_allow_html=True)
+
+        with st.form("login_form"):
+            admin_user = st.text_input("Username", max_chars=50)
+            admin_pass = st.text_input("Password", type="password", max_chars=100)
+            login_btn  = st.form_submit_button("🔑 Login", type="primary")
+
+        if login_btn:
+            user = authenticate_user(
+                sanitize_input(admin_user, max_len=50),
+                admin_pass,  # don't sanitize password — PBKDF2 handles it
+            )
+            if user:
+                st.session_state.admin_authenticated = True
+                st.session_state.admin_user = user
+                st.success(f"✅ Welcome, **{user['username']}** ({user['role']})")
+                st.rerun()
+            else:
+                st.error("❌ Invalid credentials. Please try again.")
+
+    else:
+        # ── Authenticated Admin UI ────────────────────────────────────────
+        admin_user_info = st.session_state.admin_user or {}
+        col_welcome, col_logout = st.columns([8, 1])
+        with col_welcome:
+            st.markdown(
+                f"### 🔐 Admin Portal — Welcome, **{admin_user_info.get('username','reviewer')}** "
+                f"({admin_user_info.get('role','admin')})"
+            )
+        with col_logout:
+            if st.button("🚪 Logout"):
+                st.session_state.admin_authenticated = False
+                st.session_state.admin_user = None
+                st.rerun()
+
+        # ── KPI Metrics ───────────────────────────────────────────────────
+        kpi = get_kpi_metrics()
+        st.markdown("#### 📊 Platform KPIs")
+        kc1, kc2, kc3, kc4, kc5 = st.columns(5)
+
+        def _kpi_card(col, number, label):
+            with col:
+                st.markdown(f"""
+                <div class="kpi-card">
+                  <div class="kpi-number">{number}</div>
+                  <div class="kpi-label">{label}</div>
+                </div>
+                """, unsafe_allow_html=True)
+
+        _kpi_card(kc1, kpi["total_scans"],       "Total Scans")
+        _kpi_card(kc2, kpi["critical_alerts"],   "Critical / High Alerts")
+        _kpi_card(kc3, kpi["prompt_injections"], "Injection Attempts Blocked")
+        _kpi_card(kc4, kpi["open_cases"],        "Open Cases")
+        _kpi_card(kc5, kpi["resolved_cases"],    "Resolved Cases")
+
+        # Audit chain status pill
+        chain_ok = kpi.get("audit_chain_ok", True)
+        chain_html = (
+            '<span style="color:#27AE60; font-weight:700;">✅ Intact</span>'
+            if chain_ok else
+            '<span style="color:#C0392B; font-weight:700;">❌ TAMPERED</span>'
+        )
+        st.markdown(f"**🔗 Audit Chain:** {chain_html}", unsafe_allow_html=True)
+
+        st.markdown("---")
+
+        # ── Admin sub-tabs ────────────────────────────────────────────────
+        a_tab1, a_tab2, a_tab3 = st.tabs([
+            "📋 Incident Management",
+            "📈 ML Benchmark Dashboard",
+            "🔗 Audit Log Viewer",
+        ])
+
+        # ── Incident Management ───────────────────────────────────────────
+        with a_tab1:
+            incidents = get_all_incidents(limit=100)
+            if not incidents:
+                st.info("No incidents recorded yet. Run a scan from the Fraud Scanner tab.")
+            else:
+                # Build DataFrame
+                df = pd.DataFrame(incidents)
+                display_cols = ["case_ref", "timestamp", "risk_level", "risk_score",
+                                "scam_type", "url_risk_score", "prompt_injection_flag",
+                                "status", "language"]
+                df_display = df[[c for c in display_cols if c in df.columns]].copy()
+                df_display["timestamp"] = df_display["timestamp"].str[:19].str.replace("T", " ")
+                df_display["risk_score"] = df_display["risk_score"].round(1)
+                df_display["url_risk_score"] = df_display["url_risk_score"].round(1)
+                df_display["prompt_injection_flag"] = df_display["prompt_injection_flag"].map(
+                    {0: "No", 1: "⚠️ YES"}
+                )
+
+                st.dataframe(
+                    df_display,
+                    use_container_width=True,
+                    hide_index=True,
+                    column_config={
+                        "risk_level": st.column_config.TextColumn("Risk Level"),
+                        "risk_score": st.column_config.ProgressColumn(
+                            "Risk Score", min_value=0, max_value=100, format="%.1f"
+                        ),
+                    },
+                )
+                st.caption(f"Showing {len(incidents)} most recent incidents.")
+
+                # ── Status update form ────────────────────────────────────
+                st.markdown("#### 🔄 Update Case Status")
+                with st.form("status_update_form"):
+                    sel_ref = st.selectbox(
+                        "Select Case Reference",
+                        [i["case_ref"] for i in incidents],
+                    )
+                    new_status = st.selectbox(
+                        "New Status",
+                        ["Open", "Under Review", "Escalated", "Resolved"],
+                    )
+                    rev_notes = st.text_area("Reviewer Notes", height=80, max_chars=500)
+                    update_btn = st.form_submit_button("✅ Update Status", type="primary")
+
+                if update_btn:
+                    success = update_incident_status(
+                        case_ref=sel_ref,
+                        new_status=new_status,
+                        reviewer_notes=sanitize_input(rev_notes, max_len=500),
+                        actor_role=admin_user_info.get("role", "admin"),
+                    )
+                    if success:
+                        st.success(f"✅ Case **{sel_ref}** updated to **{new_status}**.")
+                        st.rerun()
+                    else:
+                        st.error("Update failed. Check the case reference.")
+
+        # ── ML Benchmark Dashboard ────────────────────────────────────────
+        with a_tab2:
+            metrics_path = BASE_DIR / "ml" / "metrics.json"
+            comp_chart   = BASE_DIR / "ml" / "model_comparison.png"
+            cm_chart     = BASE_DIR / "ml" / "confusion_matrix.png"
+
+            if not metrics_path.exists():
+                st.warning(
+                    "⚠️ ML artifacts not found. "
+                    "Run `python ml/train_model.py` to generate them."
+                )
+                if st.button("🚀 Train Models Now", type="primary"):
+                    with st.spinner("Training 4 models… this takes ~30 seconds…"):
+                        import subprocess
+                        result_train = subprocess.run(
+                            [sys.executable, str(BASE_DIR / "ml" / "train_model.py")],
+                            capture_output=True, text=True, cwd=str(BASE_DIR)
+                        )
+                        if result_train.returncode == 0:
+                            st.success("✅ Training complete!")
+                            st.rerun()
+                        else:
+                            st.error(f"Training failed:\n{result_train.stderr[:800]}")
+            else:
+                with open(str(metrics_path), "r", encoding="utf-8") as f:
+                    metrics_data = json.load(f)
+
+                best_model = metrics_data.get("best_model", "N/A")
+                st.markdown(f"**Best Model:** `{best_model}` | "
+                            f"**Train samples:** {metrics_data.get('train_size', 'N/A')} | "
+                            f"**Test samples:** {metrics_data.get('test_size', 'N/A')} | "
+                            f"**Features:** {metrics_data.get('feature_count', 'N/A')}")
+
+                # Metrics table
+                models_data = metrics_data.get("models", {})
+                if models_data:
+                    metric_rows = []
+                    for mname, mvals in models_data.items():
+                        metric_rows.append({
+                            "Model": mname,
+                            "Accuracy":  mvals.get("accuracy", 0),
+                            "Precision": mvals.get("precision", 0),
+                            "Recall":    mvals.get("recall", 0),
+                            "F1-Score":  mvals.get("f1_score", 0),
+                            "ROC-AUC":   mvals.get("roc_auc", 0),
+                            "CV F1 (mean)": mvals.get("cv_f1_mean", 0),
+                        })
+                    df_metrics = pd.DataFrame(metric_rows).set_index("Model")
+                    st.dataframe(
+                        df_metrics.style.format("{:.4f}").highlight_max(
+                            axis=0, color="#D5F5E3"
+                        ),
+                        use_container_width=True,
+                    )
+
+                # Charts
+                img_col1, img_col2 = st.columns(2)
+                with img_col1:
+                    if comp_chart.exists():
+                        st.image(str(comp_chart), caption="Model Comparison Chart", use_container_width=True)
+                    else:
+                        st.info("model_comparison.png not found.")
+                with img_col2:
+                    if cm_chart.exists():
+                        st.image(str(cm_chart), caption="Best Model Confusion Matrix", use_container_width=True)
+                    else:
+                        st.info("confusion_matrix.png not found.")
+
+        # ── Audit Log Viewer ──────────────────────────────────────────────
+        with a_tab3:
+            st.markdown("#### 🔗 SHA-256 Hash-Chained Audit Log")
+
+            # Verify chain button
+            if st.button("🔐 Verify SHA-256 Chain Integrity", type="primary"):
+                is_valid, fail_id, msg = verify_audit_chain()
+                if is_valid:
+                    st.markdown(
+                        f'<div class="success-card"><strong>{msg}</strong></div>',
+                        unsafe_allow_html=True
+                    )
+                else:
+                    st.markdown(
+                        f'<div class="danger-card">❌ <strong>CHAIN INTEGRITY FAILURE</strong><br>{msg}</div>',
+                        unsafe_allow_html=True
+                    )
+
+            # Audit log table
+            audit_rows = get_audit_logs(limit=200)
+            if audit_rows:
+                df_audit = pd.DataFrame(audit_rows)
+                df_audit["timestamp"] = df_audit["timestamp"].str[:19].str.replace("T", " ")
+                df_audit["prev_hash"] = df_audit["prev_hash"].str[:12] + "…"
+                df_audit["current_hash"] = df_audit["current_hash"].str[:12] + "…"
+                show_cols = ["id", "timestamp", "actor_role", "action",
+                             "case_ref", "details", "prev_hash", "current_hash"]
+                st.dataframe(
+                    df_audit[[c for c in show_cols if c in df_audit.columns]],
+                    use_container_width=True,
+                    hide_index=True,
+                )
+                st.caption(f"Showing {len(audit_rows)} most recent audit entries.")
+            else:
+                st.info("No audit log entries yet.")
+
+# ─────────────────────────────────────────────────────────────────────────────
+# FOOTER
+# ─────────────────────────────────────────────────────────────────────────────
+st.markdown("---")
+st.markdown("""
+<div style="text-align:center; color:#888; font-size:0.82rem; padding:10px 0;">
+  <strong>FraudResponse Desk</strong> — Built for Pakistan 🇵🇰 |
+  Team: Bhavita Bhanani, Muhammad Sufyan, Sheeza Waqar, Ahmed Mujtaba |
+  Security-by-Design · Zero PII to Cloud · 100% Free Stack<br>
+  ⚠️ <em>For educational and personal protection use. Not a substitute for official law enforcement reporting.</em>
+</div>
+""", unsafe_allow_html=True)

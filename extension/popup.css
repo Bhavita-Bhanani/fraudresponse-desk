@@ -1,0 +1,310 @@
+/* popup.css — FraudResponse Desk Extension */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 380px;
+  min-height: 200px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 13px;
+  background: #FFFFFF;
+  color: #1A1A2E;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #1A1A2E 0%, #C0392B 100%);
+  color: white;
+  padding: 12px 14px;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.shield-icon { font-size: 1.8rem; }
+.header-title { font-size: 1rem; font-weight: 800; }
+.header-sub   { font-size: 0.72rem; opacity: 0.8; }
+
+/* ── Language toggle ── */
+.lang-toggle { display: flex; gap: 4px; }
+.lang-btn {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.lang-btn.active,
+.lang-btn:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+/* ── Grab bar ── */
+.grab-bar {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #F4F6F8;
+  border-bottom: 1px solid #E0E0E0;
+}
+.grab-btn {
+  flex: 1;
+  background: white;
+  border: 1px solid #D0D0D0;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  color: #1A1A2E;
+  transition: background 0.15s, border-color 0.15s;
+}
+.grab-btn:hover {
+  background: #E8F4FD;
+  border-color: #2980B9;
+  color: #2980B9;
+}
+
+/* ── Input section ── */
+.input-section { padding: 10px 12px 4px; }
+.input-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 5px;
+}
+.input-box {
+  width: 100%;
+  height: 90px;
+  border: 1.5px solid #D0D0D0;
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  resize: none;
+  outline: none;
+  color: #1A1A2E;
+  line-height: 1.4;
+  transition: border-color 0.2s;
+}
+.input-box:focus { border-color: #C0392B; }
+.char-count {
+  text-align: right;
+  font-size: 0.68rem;
+  color: #AAA;
+  margin-top: 2px;
+}
+
+/* ── Analyze button ── */
+.analyze-btn {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 8px 12px;
+  background: #C0392B;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.analyze-btn:hover  { background: #A93226; }
+.analyze-btn:active { transform: scale(0.98); }
+
+/* ── Loading ── */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  color: #555;
+  font-size: 0.82rem;
+}
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #F0F0F0;
+  border-top-color: #C0392B;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Results ── */
+.results { padding: 0 12px 10px; }
+
+/* Verdict banner */
+.verdict-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+.verdict-banner.scam   { background: #FADBD8; border-left: 4px solid #C0392B; }
+.verdict-banner.safe   { background: #D5F5E3; border-left: 4px solid #27AE60; }
+.verdict-banner.medium { background: #FEF9E7; border-left: 4px solid #F1C40F; }
+.verdict-icon  { font-size: 1.6rem; }
+.verdict-title { font-size: 0.95rem; font-weight: 800; }
+.verdict-sub   { font-size: 0.75rem; color: #555; }
+
+/* Score bars */
+.score-section { margin: 6px 0 8px; }
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.score-label {
+  width: 110px;
+  font-size: 0.72rem;
+  color: #555;
+  flex-shrink: 0;
+}
+.score-bar-wrap {
+  flex: 1;
+  background: #EEE;
+  border-radius: 10px;
+  height: 8px;
+  overflow: hidden;
+}
+.score-bar {
+  height: 100%;
+  border-radius: 10px;
+  background: #C0392B;
+  width: 0%;
+  transition: width 0.6s ease;
+}
+.bar-blue   { background: #2980B9; }
+.bar-orange { background: #E67E22; }
+.score-val {
+  width: 32px;
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1A1A2E;
+}
+
+/* Risk badge */
+.badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  color: #555;
+}
+.risk-badge {
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.risk-badge.CRITICAL { background: #C0392B; color: white; }
+.risk-badge.HIGH     { background: #E67E22; color: white; }
+.risk-badge.MEDIUM   { background: #F1C40F; color: #1A1A2E; }
+.risk-badge.LOW      { background: #27AE60; color: white; }
+.risk-badge.SAFE     { background: #2ECC71; color: white; }
+
+.injection-badge {
+  background: #8E44AD;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* Flags */
+.section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1A1A2E;
+  margin-bottom: 4px;
+}
+.flags-section { margin-bottom: 7px; }
+.flags-list {
+  list-style: none;
+  padding: 0;
+  max-height: 100px;
+  overflow-y: auto;
+}
+.flags-list li {
+  font-size: 0.75rem;
+  color: #444;
+  padding: 2px 0;
+  border-bottom: 1px solid #F0F0F0;
+  line-height: 1.4;
+}
+
+/* URLs */
+.urls-section { margin-bottom: 7px; }
+.urls-list { list-style: none; padding: 0; }
+.urls-list li {
+  font-size: 0.72rem;
+  color: #C0392B;
+  word-break: break-all;
+  padding: 2px 0;
+  border-bottom: 1px solid #F5EEE6;
+}
+
+/* Escalate / Reset row */
+.escalate-row {
+  display: flex;
+  gap: 7px;
+  margin-top: 10px;
+}
+.escalate-btn {
+  flex: 2;
+  background: #C0392B;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.escalate-btn:hover { background: #A93226; }
+.reset-btn {
+  flex: 1;
+  background: #F4F6F8;
+  color: #555;
+  border: 1px solid #D0D0D0;
+  border-radius: 7px;
+  padding: 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.reset-btn:hover { background: #E8E8E8; }
+
+/* Footer */
+.footer {
+  text-align: center;
+  font-size: 0.65rem;
+  color: #AAA;
+  padding: 7px 10px 8px;
+  border-top: 1px solid #EEE;
+  margin-top: 4px;
+}
+
+/* Utilities */
+.hidden { display: none !important; }

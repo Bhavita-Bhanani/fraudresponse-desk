@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FraudResponse Desk</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <span class="shield-icon">🛡️</span>
+      <div>
+        <div class="header-title">FraudResponse Desk</div>
+        <div class="header-sub">Pakistan Fraud Shield</div>
+      </div>
+    </div>
+    <div class="lang-toggle">
+      <button id="btn-lang-en" class="lang-btn active" title="English">EN</button>
+      <button id="btn-lang-ur" class="lang-btn" title="اردو">UR</button>
+    </div>
+  </div>
+
+  <!-- Grab from page bar -->
+  <div class="grab-bar">
+    <button id="btn-grab-url" class="grab-btn" title="Analyze current tab URL">
+      🔗 <span data-i18n="grabUrl">Grab Page URL</span>
+    </button>
+    <button id="btn-grab-text" class="grab-btn" title="Analyze selected text on page">
+      📋 <span data-i18n="grabText">Grab Selected Text</span>
+    </button>
+  </div>
+
+  <!-- Input area -->
+  <div class="input-section">
+    <label class="input-label" data-i18n="inputLabel">Paste suspicious message or link:</label>
+    <textarea
+      id="user-input"
+      class="input-box"
+      placeholder="Paste SMS, WhatsApp message, or link here…&#10;مشکوک پیغام یا لنک یہاں چسپاں کریں…"
+      maxlength="2000"
+    ></textarea>
+    <div class="char-count"><span id="char-count">0</span>/2000</div>
+  </div>
+
+  <!-- Analyze button -->
+  <button id="btn-analyze" class="analyze-btn">
+    <span data-i18n="analyzeBtn">🔍 Analyze for Fraud</span>
+  </button>
+
+  <!-- Loading spinner -->
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <span data-i18n="analyzing">Analyzing…</span>
+  </div>
+
+  <!-- Results panel -->
+  <div id="results" class="results hidden">
+
+    <!-- Verdict banner -->
+    <div id="verdict-banner" class="verdict-banner">
+      <div id="verdict-icon" class="verdict-icon">⚠️</div>
+      <div>
+        <div id="verdict-title" class="verdict-title">Analyzing…</div>
+        <div id="verdict-sub" class="verdict-sub"></div>
+      </div>
+    </div>
+
+    <!-- Score bars -->
+    <div class="score-section">
+      <div class="score-row">
+        <span class="score-label" data-i18n="hybridScore">Hybrid Risk Score</span>
+        <div class="score-bar-wrap">
+          <div id="bar-hybrid" class="score-bar"></div>
+        </div>
+        <span id="val-hybrid" class="score-val">0</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label" data-i18n="mlScore">ML Probability</span>
+        <div class="score-bar-wrap">
+          <div id="bar-ml" class="score-bar bar-blue"></div>
+        </div>
+        <span id="val-ml" class="score-val">0</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label" data-i18n="urlScore">URL Risk</span>
+        <div class="score-bar-wrap">
+          <div id="bar-url" class="score-bar bar-orange"></div>
+        </div>
+        <span id="val-url" class="score-val">0</span>
+      </div>
+    </div>
+
+    <!-- Risk badge -->
+    <div class="badge-row">
+      <span data-i18n="riskLevel">Risk Level:</span>
+      <span id="risk-badge" class="risk-badge">LOW</span>
+      <span id="injection-badge" class="injection-badge hidden">⚠️ Injection Detected</span>
+    </div>
+
+    <!-- Red flags -->
+    <div class="flags-section">
+      <div class="section-title" data-i18n="redFlags">🚩 Red Flags</div>
+      <ul id="flags-list" class="flags-list"></ul>
+    </div>
+
+    <!-- URLs found -->
+    <div id="urls-section" class="urls-section hidden">
+      <div class="section-title" data-i18n="urlsFound">🔗 URLs Detected</div>
+      <ul id="urls-list" class="urls-list"></ul>
+    </div>
+
+    <!-- Escalate button -->
+    <div class="escalate-row">
+      <button id="btn-escalate" class="escalate-btn">
+        🚨 <span data-i18n="escalateBtn">Open FraudResponse Desk</span>
+      </button>
+      <button id="btn-reset" class="reset-btn">
+        🔄 <span data-i18n="resetBtn">New Scan</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    FraudResponse Desk v1.0 · Pakistan 🇵🇰 · Zero PII to Cloud
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

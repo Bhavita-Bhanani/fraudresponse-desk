@@ -1,0 +1,129 @@
+text,label,language,scam_type
+"Your JazzCash account has been blocked. Send OTP 7823 to 0300-1234567 to unblock immediately.",1,en,otp_phishing
+"Aapka JazzCash khata band ho gaya hai. Fauri tasdeeq ke liye OTP 4521 bhejein.",1,roman_ur,otp_phishing
+"آپ کا جیز کیش اکاؤنٹ بلاک ہو گیا ہے۔ فوری طور پر OTP 8834 بھیجیں۔",1,ur,otp_phishing
+"Congratulations! You have won PKR 50,000 in HBL lucky draw. Click http://hbl-reward.xyz to claim now.",1,en,otp_phishing
+"Your Easypaisa wallet is suspended. Verify at http://easypaisa-verify.tk or lose funds within 24 hours.",1,en,wallet_block
+"Aapki Easypaisa wallet suspend ho gayi. Abhi verify karein: http://easy-paisa.click",1,roman_ur,wallet_block
+"آپ کی ایزی پیسہ والٹ معطل ہو گئی ہے۔ 24 گھنٹے میں http://easypaisa.top پر جائیں۔",1,ur,wallet_block
+"BISP Kafaalat payment of PKR 9000 is ready. Send your CNIC 12345-1234567-1 to 8171 to verify.",1,en,bisp_spoof
+"BISP se aapka 9000 rupay ka inaim ready hai. CNIC aur mobile number bhejein 8171 par.",1,roman_ur,bisp_spoof
+"بی آئی ایس پی سے آپ کے 9000 روپے تیار ہیں۔ اپنا شناختی کارڈ نمبر بھیجیں۔",1,ur,bisp_spoof
+"WAPDA: Your electricity connection will be disconnected in 2 hours due to unpaid bill. Pay now: http://wapda-pay.xyz",1,en,utility_disconnection
+"SNGPL: Aapka gas connection aaj band ho jayega. Abhi pay karein: http://gas-bill.top",1,roman_ur,utility_disconnection
+"سوئی گیس: آپ کا کنکشن 2 گھنٹے میں بند ہو جائے گا۔ ابھی ادائیگی کریں۔",1,ur,utility_disconnection
+"You are selected for a government job. Pay PKR 5000 registration fee to 03001234567 via JazzCash.",1,en,job_delivery_scam
+"Online job available, monthly 50,000 earn karein. Registration fee 2000 rupay JazzCash par bhejein.",1,roman_ur,job_delivery_scam
+"گھر بیٹھے کام کریں اور ماہانہ 50000 روپے کمائیں۔ ابھی رجسٹر کریں: http://job-pk.xyz",1,ur,job_delivery_scam
+"Your SIM will be blocked in 24 hours. Call 0300-9876543 and share OTP to keep number active.",1,en,sim_swap
+"Aapka SIM band ho raha hai. OTP 5577 share karein 03009876543 par turant.",1,roman_ur,sim_swap
+"آپ کا سم کارڈ بند ہو رہا ہے۔ ابھی OTP بھیجیں ورنہ نمبر ضائع ہو جائے گا۔",1,ur,sim_swap
+"Dear customer, your HBL account PIN needs update. Reply with current PIN to 03451234567.",1,en,otp_phishing
+"UBL account mein suspicious activity. Apna PIN aur OTP bhejein security ke liye.",1,roman_ur,otp_phishing
+"آپ کے ایچ بی ایل اکاؤنٹ میں مشکوک سرگرمی ہوئی ہے۔ فوری PIN بھیجیں۔",1,ur,otp_phishing
+"Free iPhone 15 winner! You are lucky draw winner. Claim at http://pk-prize.click within 1 hour.",1,en,otp_phishing
+"Meezan Bank: Aapka account verify nahi hua. OTP bhejein warna account freeze ho jayega.",1,roman_ur,otp_phishing
+"میزان بینک: آپ کا اکاؤنٹ تصدیق نہیں ہوا۔ فوری OTP بھیجیں۔",1,ur,otp_phishing
+"Your Telenor SIM swap request received. If not you, call 03111234567 and share PIN to cancel.",1,en,sim_swap
+"Ufone SIM swap request aayi hai. Agar aap nahi hain to OTP 4432 share karein.",1,roman_ur,sim_swap
+"Jazz SIM ki bandi rokne ke liye abhi OTP share karein: 7821 is your one time code.",1,roman_ur,sim_swap
+"NADRA: Your CNIC renewal pending. Send 13-digit CNIC number to 7000 to process.",1,en,bisp_spoof
+"Government inaim scheme: 50,000 rupay jeetnay ke liye apna CNIC aur account number bhejein.",1,roman_ur,bisp_spoof
+"پی ٹی اے: آپ کا سم بلاک ہونے والا ہے۔ OTP کے ذریعے تصدیق کریں۔",1,ur,sim_swap
+"Amazon delivery failed for your order. Pay PKR 200 customs fee at http://amaz0n-pk.xyz",1,en,job_delivery_scam
+"TCS parcel rokha gaya hai customs mein. PKR 500 fees pay karein: http://tcs-customs.top",1,roman_ur,job_delivery_scam
+"آپ کا پارسل کسٹمز میں روکا گیا ہے۔ فیس ادا کریں: http://pk-customs.xyz",1,ur,job_delivery_scam
+"Work from home earn 1 lakh monthly. No experience needed. WhatsApp 03XX-XXXXXXX now.",1,en,job_delivery_scam
+"Aapko job offer hai Dubai mein. Processing fee 10,000 JazzCash par bhejein.",1,roman_ur,job_delivery_scam
+"آپ کو ڈبئی میں نوکری ملی ہے۔ پروسیسنگ فیس ابھی بھیجیں۔",1,ur,job_delivery_scam
+"K-Electric: Immediate disconnection notice. Clear dues of PKR 3,500 at http://ke-pay.click",1,en,utility_disconnection
+"PTCL broadband bill overdue. Pay within 2 hours or connection cut: http://ptcl-bill.xyz",1,en,utility_disconnection
+"Sui Northern: Aaj gas band ho jayega, bill ka link: http://sui-pay.top - turant pay karein.",1,roman_ur,utility_disconnection
+"Your account has been verified successfully. Transaction of PKR 500 to Ali Hassan completed.",0,en,legit_banking
+"Aapka JazzCash transaction kamiyab raha. PKR 1000 bheji gayi 0300-XXXXXXX ko.",0,roman_ur,legit_banking
+"آپ کا لین دین کامیاب رہا۔ PKR 2000 Easypaisa سے بھیجی گئی۔",0,ur,legit_banking
+"HBL: Your account statement for November is ready. Login to HBL Mobile app to view.",0,en,legit_banking
+"UBL: Monthly statement tayar hai. UBL app par login karein.",0,roman_ur,legit_banking
+"میزان بینک: آپ کا ماہانہ بیان تیار ہے۔ ایپ پر لاگ ان کریں۔",0,ur,legit_banking
+"Your Easypaisa transaction of PKR 2500 to 0345-XXXXXXX on 15-Nov was successful.",0,en,legit_banking
+"JazzCash se PKR 500 mobile load successfully hua. Balance: PKR 1,234.",0,roman_ur,legit_banking
+"آپ کا بجلی کا بل PKR 2800 ادا ہو گیا۔ شکریہ۔",0,ur,legit_banking
+"Mom, please send me PKR 2000 on JazzCash, running low on groceries this week.",0,en,legit_personal
+"Yaar kal milte hain, chai peeingay aur kaam ki baat karengay.",0,roman_ur,legit_personal
+"بھائی آج کا کام ختم ہو گیا، گھر آ جاؤ کھانا تیار ہے۔",0,ur,legit_personal
+"Can you share the meeting notes from today? Need to update the project tracker.",0,en,legit_personal
+"Office ki meeting ka time change hua hai, 3 baje ki jagah 4 baje hogi.",0,roman_ur,legit_personal
+"آج دفتر میں چھٹی ہے، کل آنا۔",0,ur,legit_personal
+"Your WAPDA bill for October is PKR 3,200. Pay via any bank branch or app.",0,en,legit_banking
+"SNGPL bill ready hai. Official app ya bank se pay karein.",0,roman_ur,legit_banking
+"سوئی گیس کا بل تیار ہے۔ سرکاری ویب سائٹ یا بینک سے ادائیگی کریں۔",0,ur,legit_banking
+"Telenor: Your monthly bundle of 10GB has been activated. Valid till 15-Dec.",0,en,legit_banking
+"Jazz: Aapka monthly bundle activate ho gaya. 15GB data available hai.",0,roman_ur,legit_banking
+"یوفون: آپ کا ماہانہ بنڈل فعال ہو گیا۔ 10 جی بی ڈیٹا دستیاب ہے۔",0,ur,legit_banking
+"Dear account holder, your fixed deposit of PKR 100,000 matures on 20-Dec-2026.",0,en,legit_banking
+"Meezan Bank: Profit rate updated. Login to app for details.",0,roman_ur,legit_banking
+"بینک الفلاح: آپ کی فکسڈ ڈپازٹ کی میعاد ختم ہو رہی ہے۔ ایپ پر لاگ ان کریں۔",0,ur,legit_banking
+"URGENT: Your Meezan Bank internet banking will expire today. Click http://meezan-secure.xyz NOW",1,en,otp_phishing
+"Bank Alfalah: Account verify karna zarori hai. http://alfalah-login.tk par jao.",1,roman_ur,otp_phishing
+"آپ کا بینک اکاؤنٹ آج بند ہو جائے گا۔ ابھی http://hbl-verify.click پر جائیں۔",1,ur,otp_phishing
+"You have PKR 25,000 pending refund from FBR. Submit CNIC to http://fbr-refund.xyz to claim.",1,en,bisp_spoof
+"FBR tax refund ready hai. CNIC aur bank account details bhejein: http://fbr-pk.top",1,roman_ur,bisp_spoof
+"ایف بی آر: آپ کا ٹیکس ریفنڈ تیار ہے۔ تفصیلات بھیجیں۔",1,ur,bisp_spoof
+"Ehsaas program: PKR 12000 ready for you. Verify CNIC at http://ehsaas-pk.xyz immediately.",1,en,bisp_spoof
+"Ehsaas: Aapka 12000 rupay ka inaim ready hai. CNIC verify karein: 0300-1234567",1,roman_ur,bisp_spoof
+"احساس پروگرام: آپ کے 12000 روپے تیار ہیں۔ شناختی کارڈ تصدیق کریں۔",1,ur,bisp_spoof
+"Daraz delivery OTP: 5544. Never share this OTP with anyone including Daraz agents.",0,en,legit_banking
+"Your OTP for HBL internet banking login is 7823. Valid for 5 minutes. Do not share.",0,en,legit_banking
+"JazzCash OTP: 4421. Is code ko kisi se share mat karein.",0,roman_ur,legit_banking
+"آپ کا OTP 9934 ہے۔ کسی کے ساتھ شیئر نہ کریں۔ 5 منٹ کے لیے درست ہے۔",0,ur,legit_banking
+"PTCL: Your landline bill of PKR 1,200 is due on 25-Dec. Pay online at ptcl.com.pk",0,en,legit_banking
+"Telenor postpaid bill PKR 1500 due hai. Telenor app ya bank se pay karein.",0,roman_ur,legit_banking
+"پی ٹی سی ایل: آپ کا ماہانہ بل PKR 1200 ہے۔ ptcl.com.pk پر ادائیگی کریں۔",0,ur,legit_banking
+"Crypto investment scheme: 300% profit in 7 days. Send BTC or JazzCash to earn more.",1,en,job_delivery_scam
+"Online trading se 500% return milta hai. Sirf 5000 invest karein aur double karein.",1,roman_ur,job_delivery_scam
+"آن لائن ٹریڈنگ: 7 دنوں میں سرمایہ دوگنا کریں۔ ابھی JazzCash بھیجیں۔",1,ur,job_delivery_scam
+"Victim report: I lost PKR 50,000 to a fake job offer via WhatsApp. Please help.",0,en,legit_personal
+"Mujhe fake BISP message aya tha, maine CNIC share kar diya. Kya karoon?",0,roman_ur,legit_personal
+"مجھے مشکوک پیغام آیا ہے۔ کیا یہ فراڈ ہے؟",0,ur,legit_personal
+"Dear user, your CNIC has been used for suspicious registration. Call 1234 immediately.",1,en,sim_swap
+"Aapke CNIC se koi aur SIM issue kara raha hai. OTP share karein cancel karne ke liye.",1,roman_ur,sim_swap
+"آپ کے شناختی کارڈ سے نئی سم جاری ہو رہی ہے۔ OTP بھیجیں۔",1,ur,sim_swap
+"Win a free Umrah trip! Lucky draw result: you won. Call 0311-1234567 and pay PKR 10000 tax.",1,en,job_delivery_scam
+"Free Umrah lucky draw: Aap jeete hain. PKR 5000 tax JazzCash par bhejein.",1,roman_ur,job_delivery_scam
+"مفت عمرہ لکی ڈرا: آپ جیت گئے! ابھی PKR 5000 بھیجیں۔",1,ur,job_delivery_scam
+"Your Netflix account will expire. Update payment at http://netflix-pk.xyz or lose access.",1,en,wallet_block
+"Spotify premium renew karo: http://spotify-pk.top par card details dalo.",1,roman_ur,wallet_block
+"آپ کا نیٹ فلکس اکاؤنٹ ختم ہو رہا ہے۔ http://netflix-verify.xyz پر جائیں۔",1,ur,wallet_block
+"As discussed, here is the invoice for the consulting work done in November 2026.",0,en,legit_personal
+"Yeh raha project ka update: sab kuch schedule par chal raha hai.",0,roman_ur,legit_personal
+"پروجیکٹ کا کام وقت پر مکمل ہو رہا ہے۔ کوئی پریشانی نہیں۔",0,ur,legit_personal
+"HBL Konnect: Send money to any bank free. Download app from play.google.com/HBLMobile",0,en,legit_banking
+"Easypaisa se bills pay karein ghar baithe. App download: easypaisa.com.pk",0,roman_ur,legit_banking
+"جیز کیش سے گھر بیٹھے بل ادا کریں۔ سرکاری ایپ ڈاؤن لوڈ کریں۔",0,ur,legit_banking
+"Alert: 3 failed login attempts on your UBL online banking. If not you, call 111-825-888.",0,en,legit_banking
+"Meezan Bank: Security alert - unusual login attempt detected. Call 111-331-331.",0,en,legit_banking
+"HBL: 2 failed login attempts. Agar aap nahi hain to 111-111-425 par call karein.",0,roman_ur,legit_banking
+"Your salary of PKR 85,000 has been credited to your account ending 1234.",0,en,legit_banking
+"Payroll processed: PKR 72,000 account mein aa gayi hai.",0,roman_ur,legit_banking
+"آپ کی تنخواہ PKR 65000 آپ کے اکاؤنٹ میں جمع ہو گئی ہے۔",0,ur,legit_banking
+"Free data offer! Get 2GB free by clicking http://jazz-free.xyz and entering your number.",1,en,sim_swap
+"Ufone special offer: 5GB free, bas yeh link open karo: http://ufone-free.click",1,roman_ur,sim_swap
+"جاز: مفت 5 جی بی ڈیٹا۔ ابھی http://jazz-data.xyz پر جائیں۔",1,ur,sim_swap
+"I need to transfer PKR 5000 to my sister for her university fee. Can you help?",0,en,legit_personal
+"Bhai please 2000 transfer kar dena, bill dena hai aaj.",0,roman_ur,legit_personal
+"آپ کا پیکج منتخب ہو گیا ہے۔ تفصیلات کے لیے سرکاری ایپ دیکھیں۔",0,ur,legit_banking
+"SCAM ALERT: Someone tried to do OTP fraud on me pretending to be HBL. They asked for PIN.",0,en,legit_personal
+"Mujhe fake jazz message aya jisme OTP maanga gaya. Maine nahi diya, sahi kiya?",0,roman_ur,legit_personal
+"مجھے ایک مشکوک کال آئی۔ انہوں نے OTP مانگا۔ میں نے نہیں دیا۔",0,ur,legit_personal
+"BISP 8171: Your registration is complete. Payment of PKR 7000 will credit next month.",0,en,legit_banking
+"Ehsaas program mein registration complete hua. Payment agle mahine milegi.",0,roman_ur,legit_banking
+"احساس: آپ کی رجسٹریشن مکمل ہوئی۔ ادائیگی اگلے مہینے آئے گی۔",0,ur,legit_banking
+"Daraz sale is live! Up to 70% off on electronics. Shop at daraz.pk",0,en,legit_banking
+"Ali Express par great deals hain. Original site: aliexpress.com",0,roman_ur,legit_personal
+"ڈیرازپاکستان پر سیل شروع ہو گئی ہے۔ daraz.pk پر جائیں۔",0,ur,legit_personal
+"URGENT FINAL WARNING: Account frozen. Send OTP code 8821 to restore: http://bit.ly/akXYZ",1,en,otp_phishing
+"Aakhri khabardar: Aapka account 1 ghante mein band. OTP 3321 abhi bhejein.",1,roman_ur,otp_phishing
+"آخری وارننگ: اکاؤنٹ ایک گھنٹے میں بند۔ ابھی OTP 7721 بھیجیں۔",1,ur,otp_phishing
+"Your PTA complaint has been registered. Reference number: PTA-2026-XXXXX.",0,en,legit_banking
+"FIA cybercrime complaint register ho gayi. Reference: FIA-2026-XXXX.",0,roman_ur,legit_personal
+"آپ کی ایف آئی اے شکایت درج ہو گئی۔ ریفرنس نمبر محفوظ رکھیں۔",0,ur,legit_personal
