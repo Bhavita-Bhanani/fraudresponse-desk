@@ -3,7 +3,7 @@
 
 **Version:** 1.0.0  
 **Date:** December 2026  
-**Team:** Bhavita Bhanani, Muhammad Sufyan, Sheeza Waqar, Ahmed Mujtaba  
+**Team:** Bhavita Bhanani, Muhammad Sufyan, Sheeza Waqar, Ahmed Mujtaba, Muhammad Mubashar 
 **Hackathon:** Aspire PakAngels
 
 ---
