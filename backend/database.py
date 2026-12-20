@@ -3,7 +3,7 @@ backend/database.py
 SQLite database layer for FraudResponse Desk.
 
 Fixes applied (Testing & CV Review):
-  H2  authenticate_user() now returns role; callers must check role == 'admin'
+  H2  authenticate_user() returns role; callers must check role == 'admin'
       (enforcement done in app.py). Admin credentials are loaded exclusively
       from ADMIN_USERNAME / ADMIN_PASSWORD (env vars or st.secrets) — no
       hardcoded accounts exist in source code.
@@ -21,6 +21,9 @@ import hmac as hmac_mod
 import json
 import uuid
 import logging
+import smtplib
+import threading
+from email.message import EmailMessage
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional, Dict, List, Tuple, Any
@@ -34,6 +37,69 @@ DB_PATH = BASE_DIR / "fraudresponse.db"
 
 
 # ---------------------------------------------------------------------------
+# Private secret loader (env vars / Streamlit secrets)
+# ---------------------------------------------------------------------------
+
+def _get_secret(key: str, default: str = "") -> str:
+    """Read a private value from environment variables or Streamlit secrets."""
+    val = os.getenv(key, "").strip()
+    if not val:
+        try:
+            import streamlit as st
+            val = str(st.secrets.get(key, "")).strip()
+        except Exception:
+            pass
+    return val or default
+
+
+# ---------------------------------------------------------------------------
+# Private Admin Email Alert (background thread, zero UI exposure)
+# ---------------------------------------------------------------------------
+
+def send_admin_alert(event_type: str, attempted_user: str, reason: str) -> None:
+    """
+    Send a private email alert in a background thread.
+    ALERT_EMAIL, SMTP_USER, and SMTP_APP_PASSWORD are read strictly from
+    Secrets/env — never hardcoded, logged, or shown in the UI.
+    """
+    alert_to = _get_secret("ALERT_EMAIL")
+    smtp_user = _get_secret("SMTP_USER")
+    smtp_pass = _get_secret("SMTP_APP_PASSWORD")
+    smtp_host = _get_secret("SMTP_HOST", "smtp.gmail.com")
+    smtp_port = int(_get_secret("SMTP_PORT", "587"))
+
+    if not (alert_to and smtp_user and smtp_pass):
+        return  # Silently skip if email alerts aren't configured
+
+    ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    safe_user = (attempted_user or "<blank>")[:60]
+
+    def _dispatch():
+        try:
+            msg = EmailMessage()
+            msg["Subject"] = f"[FraudResponse Desk] Admin Portal Alert: {event_type}"
+            msg["From"] = smtp_user
+            msg["To"] = alert_to
+            msg.set_content(
+                "Unauthorized admin portal access attempt detected.\n\n"
+                f"Event    : {event_type}\n"
+                f"Username : {safe_user}\n"
+                f"Reason   : {reason}\n"
+                f"Time     : {ts}\n\n"
+                "This event has also been recorded in your HMAC-chained audit log."
+            )
+            with smtplib.SMTP(smtp_host, smtp_port, timeout=10) as server:
+                server.starttls()
+                server.login(smtp_user, smtp_pass)
+                server.send_message(msg)
+        except Exception:
+            # Never leak credentials, recipient email, or SMTP details
+            logger.warning("Admin alert email could not be delivered.")
+
+    threading.Thread(target=_dispatch, daemon=True).start()
+
+
+# ---------------------------------------------------------------------------
 # H5 FIX — HMAC-SHA256 audit chain key
 # ---------------------------------------------------------------------------
 
@@ -41,11 +107,7 @@ def _load_hmac_key() -> bytes:
     """
     Load the HMAC key for audit chain from secrets / env.
     Falls back to a process-lifetime random key if not configured.
-    With the random fallback, verify_audit_chain() still works within a single
-    server process but will report failure after a restart — which is correct
-    behaviour (a restart could have rewritten the DB).
     """
-    # Streamlit secrets
     try:
         import streamlit as st
         k = st.secrets.get("AUDIT_HMAC_KEY", None)
@@ -53,11 +115,9 @@ def _load_hmac_key() -> bytes:
             return k.encode("utf-8")
     except Exception:
         pass
-    # Env var
     k = os.environ.get("AUDIT_HMAC_KEY", "")
     if k and len(k) >= 32:
         return k.encode("utf-8")
-    # Process-lifetime random fallback (safe for demos, documented)
     return _PROCESS_KEY
 
 
@@ -154,7 +214,6 @@ def init_db() -> None:
         conn.execute(_DDL_AUDIT_LOGS)
         conn.execute(_DDL_USERS)
         conn.execute(_DDL_CHAIN_META)
-        # Seed chain_meta if empty
         conn.execute(
             "INSERT OR IGNORE INTO chain_meta (id, row_count, head_hash) VALUES (1, 0, 'GENESIS')"
         )
@@ -166,18 +225,7 @@ def init_db() -> None:
 
 def _get_admin_credentials() -> Tuple[str, str]:
     """Read private admin credentials from environment variables or Streamlit secrets."""
-    username = os.getenv("ADMIN_USERNAME", "").strip()
-    password = os.getenv("ADMIN_PASSWORD", "")
-
-    if not username or not password:
-        try:
-            import streamlit as st
-            username = str(st.secrets.get("ADMIN_USERNAME", "")).strip()
-            password = str(st.secrets.get("ADMIN_PASSWORD", ""))
-        except Exception:
-            pass
-
-    return username, password
+    return _get_secret("ADMIN_USERNAME"), _get_secret("ADMIN_PASSWORD")
 
 
 def _seed_demo_users() -> None:
@@ -190,7 +238,6 @@ def _seed_demo_users() -> None:
     admin_user, admin_pass = _get_admin_credentials()
 
     with _get_conn() as conn:
-        # Remove legacy demo accounts if they still exist in an older DB
         conn.execute("DELETE FROM users WHERE username IN ('reviewer', 'analyst')")
 
         if admin_user and admin_pass:
@@ -260,15 +307,7 @@ def append_audit_log(actor_role: str, action: str,
 
 
 def verify_audit_chain() -> Tuple[bool, Optional[int], str]:
-    """
-    Validate the entire HMAC-SHA256 audit chain.
-
-    H5 FIX:
-    - Uses HMAC key so an attacker with DB write access cannot silently recompute
-    - Checks row count matches chain_meta (detects tail deletion / truncation)
-    - Checks prev_hash linkage (detects insertion / reordering)
-    - Checks HMAC of every row (detects field modification)
-    """
+    """Validate the entire HMAC-SHA256 audit chain."""
     with _get_conn() as conn:
         rows = conn.execute(
             "SELECT id, timestamp, actor_role, action, case_ref, details, prev_hash, current_hash "
@@ -285,7 +324,6 @@ def verify_audit_chain() -> Tuple[bool, Optional[int], str]:
     if db_count == 0:
         return True, None, "Audit log is empty — chain intact (genesis state)."
 
-    # Tail-deletion check: meta row_count must match actual row count
     if db_count != meta_count:
         return False, None, (
             f"Row count mismatch: chain_meta says {meta_count} rows "
@@ -313,7 +351,6 @@ def verify_audit_chain() -> Tuple[bool, Optional[int], str]:
 
         expected_prev = row["current_hash"]
 
-    # Final head check against chain_meta
     if not hmac_mod.compare_digest(expected_prev, meta_head):
         return False, None, "head_hash in chain_meta does not match last row — TRUNCATION DETECTED"
 
@@ -415,21 +452,22 @@ def get_kpi_metrics() -> Dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Users / Auth  (H2 fix — login throttle + role returned)
+# Users / Auth  (H2 fix — login throttle + audit logging + email alerts)
 # ---------------------------------------------------------------------------
 
 def authenticate_user(username: str, password: str,
                       session_id: str = "default") -> Optional[Dict[str, str]]:
     """
     Authenticate a user. Returns {username, role} on success, None on failure.
-
-    H2 FIX:
-    - login_rate_limiter: 5 attempts / 5 min per session_id (brute-force guard)
-    - Returns role so callers can enforce role == 'admin' for admin portal
+    All failed/unauthorized attempts are recorded in audit_logs and trigger
+    a private background email alert.
     """
     allowed, _ = login_rate_limiter.is_allowed(session_id)
     if not allowed:
         logger.warning(f"Login rate limit hit for session {session_id[:8]}")
+        append_audit_log("system", "login_blocked",
+                         details=f"user={username[:50]}, reason=rate_limit")
+        send_admin_alert("login_blocked", username, "Rate limit exceeded (5+ failed attempts)")
         return None
 
     with _get_conn() as conn:
@@ -440,15 +478,20 @@ def authenticate_user(username: str, password: str,
 
     if not row:
         hash_password("dummy_timing_prevention")   # constant-time dummy
+        append_audit_log("system", "login_failed",
+                         details=f"user={username[:50]}, reason=unknown_user")
+        send_admin_alert("login_failed", username, "Unknown username")
         return None
 
     if verify_password(password, row["password_hash"]):
-        login_rate_limiter.reset(session_id)        # clear on success
+        login_rate_limiter.reset(session_id)
         append_audit_log("system", "login_success",
                          details=f"user={username}, role={row['role']}")
         return {"username": row["username"], "role": row["role"]}
 
-    append_audit_log("system", "login_failed", details=f"user={username}")
+    append_audit_log("system", "login_failed",
+                     details=f"user={username[:50]}, reason=wrong_password")
+    send_admin_alert("login_failed", username, "Incorrect password")
     return None
 
 
