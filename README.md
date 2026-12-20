@@ -215,11 +215,12 @@ Open http://localhost:8501 in your browser.
 ## 👥 Team Credits
 
 | Name | Role |
-|------|------|
-| **Bhavita Bhanani** | ML/AI Lead — model training, agentic pipeline |
-| **Muhammad Sufyan** | Full-Stack Lead — Streamlit app, database layer |
-| **Sheeza Waqar** | Security Lead — PII masking, audit chain, testing |
-| **Ahmed Mujtaba** | Extension & Frontend — browser extension, UI/UX |
+|---|---|
+| Bhavita Bhanani | Team Lead — Architecture, ML/AI pipeline, backend & security integration, deployment |
+| Muhammad Mubashar | QA/QC & Slides — manual testing, dataset & functionality checking, pitch slides |
+| Muhammad Sufyan | Testing & Cross-Validation — model validation, testing & review report |
+| Sheeza Waqar | UI/UX Review — interface review, multilingual/RTL & mobile responsiveness report |
+| Ahmed Mujtaba | PRD Documentation — project requirements documentation |
 
 **Hackathon:** Aspire PakAngels | **Year:** 2026
 
