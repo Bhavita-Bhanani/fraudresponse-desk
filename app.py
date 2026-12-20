@@ -80,6 +80,7 @@ def _init_session():
         "admin_user": None,
         "session_id": str(uuid.uuid4())[:12],
         "ocr_text": "",
+        "scanner_input": "",
     }
     for k, v in defaults.items():
         if k not in st.session_state:
@@ -965,15 +966,18 @@ with tab1:
                         st.success(t("ocr_success"))
                         st.rerun()
 
-    # ── Text input ──────────────────────────────────────────────────────
-    prefill = st.session_state.pop("prefill_text", "")
+    # ── Text input (auto-loads OCR / sample text via session key) ────────
+    prefill = st.session_state.pop("prefill_text", None)
+    if prefill is not None:
+        st.session_state["scanner_input"] = prefill
+
     prefill_lang = st.session_state.pop("prefill_lang", st.session_state.language)
     if prefill_lang != st.session_state.language:
         st.session_state.language = prefill_lang
 
     user_input = st.text_area(
         label="Message Input",
-        value=prefill,
+        key="scanner_input",
         height=140,
         max_chars=2000,
         placeholder=t("placeholder"),
