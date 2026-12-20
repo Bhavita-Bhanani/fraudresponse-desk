@@ -4,7 +4,9 @@ SQLite database layer for FraudResponse Desk.
 
 Fixes applied (Testing & CV Review):
   H2  authenticate_user() now returns role; callers must check role == 'admin'
-      (enforcement done in app.py). Credentials no longer printed on login UI.
+      (enforcement done in app.py). Admin credentials are loaded exclusively
+      from ADMIN_USERNAME / ADMIN_PASSWORD (env vars or st.secrets) — no
+      hardcoded accounts exist in source code.
   H5  Audit chain upgraded to HMAC-SHA256 with a server-side key loaded from
       st.secrets / env var AUDIT_HMAC_KEY. Falls back to a process-lifetime
       random key so the chain still works with no config (but loses persistence
@@ -162,28 +164,53 @@ def init_db() -> None:
     logger.info(f"Database initialized at {DB_PATH}")
 
 
+def _get_admin_credentials() -> Tuple[str, str]:
+    """Read private admin credentials from environment variables or Streamlit secrets."""
+    username = os.getenv("ADMIN_USERNAME", "").strip()
+    password = os.getenv("ADMIN_PASSWORD", "")
+
+    if not username or not password:
+        try:
+            import streamlit as st
+            username = str(st.secrets.get("ADMIN_USERNAME", "")).strip()
+            password = str(st.secrets.get("ADMIN_PASSWORD", ""))
+        except Exception:
+            pass
+
+    return username, password
+
+
 def _seed_demo_users() -> None:
     """
-    H2 FIX: Demo credentials are seeded but NOT printed on the login page.
-    reviewer → admin role
-    analyst  → user role (read-only)
-    Passwords stored as PBKDF2-HMAC-SHA256.
+    Seed the single owner admin account exclusively from ADMIN_USERNAME and
+    ADMIN_PASSWORD (environment variables / Streamlit Secrets).
+    Legacy demo accounts ('reviewer', 'analyst') are removed if present.
+    Passwords are stored as salted PBKDF2-HMAC-SHA256 hashes.
     """
-    demo_accounts = [
-        ("reviewer", "Admin@Fraud2026", "admin"),
-        ("analyst",  "Analyst@2026",   "user"),
-    ]
+    admin_user, admin_pass = _get_admin_credentials()
+
     with _get_conn() as conn:
-        for username, password, role in demo_accounts:
+        # Remove legacy demo accounts if they still exist in an older DB
+        conn.execute("DELETE FROM users WHERE username IN ('reviewer', 'analyst')")
+
+        if admin_user and admin_pass:
             existing = conn.execute(
-                "SELECT id FROM users WHERE username = ?", (username,)
+                "SELECT id FROM users WHERE username = ?", (admin_user,)
             ).fetchone()
-            if not existing:
-                pw_hash = hash_password(password)
+            pw_hash = hash_password(admin_pass)
+            if existing:
                 conn.execute(
-                    "INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)",
-                    (username, pw_hash, role),
+                    "UPDATE users SET password_hash = ?, role = 'admin' WHERE username = ?",
+                    (pw_hash, admin_user),
                 )
+            else:
+                conn.execute(
+                    "INSERT INTO users (username, password_hash, role) VALUES (?, ?, 'admin')",
+                    (admin_user, pw_hash),
+                )
+        else:
+            logger.info("ADMIN_USERNAME / ADMIN_PASSWORD not configured; no admin account seeded.")
+
         conn.commit()
 
 
