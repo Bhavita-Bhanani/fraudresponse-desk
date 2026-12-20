@@ -5,18 +5,45 @@ Bilingual (English | اردو | Roman Urdu) digital fraud prevention platform fo
 Run:  streamlit run app.py
 """
 
+import io
 import os
 import sys
 import html
 import json
 import time
 import uuid
+import textwrap
 from pathlib import Path
 from datetime import datetime, timezone
 
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
+
+# Optional libraries for Screenshot OCR & Multi-format Report Downloads
+try:
+    from PIL import Image, ImageDraw, ImageFont
+    HAS_PIL = True
+except ImportError:
+    HAS_PIL = False
+
+try:
+    import pytesseract
+    HAS_TESSERACT = True
+except ImportError:
+    HAS_TESSERACT = False
+
+try:
+    from fpdf import FPDF
+    HAS_FPDF = True
+except ImportError:
+    HAS_FPDF = False
+
+try:
+    from docx import Document
+    HAS_DOCX = True
+except ImportError:
+    HAS_DOCX = False
 
 BASE_DIR = Path(__file__).parent
 sys.path.insert(0, str(BASE_DIR))
@@ -154,7 +181,7 @@ I18N = {
         "tab_panic":     "🚨 1-Click Panic Mode",
         "tab_tracker":   "📋 Case Tracker",
         "tab_admin":     "🔐 Admin Portal",
-        "scan_title":    "Paste Suspicious Message / Link",
+        "scan_title":    "Paste Suspicious Message / Link or Upload Screenshot",
         "scan_btn":      "🔍 Analyze for Fraud",
         "sample_title":  "Try a Sample Scam",
         "download_btn":  "⬇️ Download Evidence Packet",
@@ -177,7 +204,7 @@ I18N = {
         "tab_panic":     "🚨 ہنگامی موڈ",
         "tab_tracker":   "📋 کیس ٹریکر",
         "tab_admin":     "🔐 ایڈمن پورٹل",
-        "scan_title":    "مشکوک پیغام یا لنک یہاں چسپاں کریں",
+        "scan_title":    "مشکوک پیغام یا لنک چسپاں کریں یا اسکرین شاٹ اپ لوڈ کریں",
         "scan_btn":      "🔍 فراڈ کی جانچ کریں",
         "sample_title":  "نمونہ گھوٹالہ آزمائیں",
         "download_btn":  "⬇️ ثبوت پیکٹ ڈاؤن لوڈ کریں",
@@ -195,23 +222,23 @@ I18N = {
     },
     "roman_ur": {
         "title":         "🛡️ FraudResponse Desk",
-        "subtitle":      "Pakistan ka Digital Fraud Prevention, Detection aur Evidence Platform",
-        "tab_scanner":   "🔍 Fraud Scanner",
+        "subtitle":      "Pakistan ka Digital Fraud Check aur Evidence Platform",
+        "tab_scanner":   "🔍 Fraud Check",
         "tab_panic":     "🚨 Panic Mode",
-        "tab_tracker":   "📋 Case Tracker",
+        "tab_tracker":   "📋 Case Track Karein",
         "tab_admin":     "🔐 Admin Portal",
-        "scan_title":    "Mashkook Message ya Link Yahan Paste Karein",
-        "scan_btn":      "🔍 Fraud Check Karein",
-        "sample_title":  "Sample Scam Azmayen",
-        "download_btn":  "⬇️ Evidence Packet Download Karein",
-        "risk_score":    "Hybrid Risk Score",
-        "ml_score":      "ML Ehtimal",
-        "url_score":     "URL Khatra Score",
-        "red_flags":     "🚩 Khatray Ki Nishaniyan",
-        "containment":   "🛡️ Hifazati Iqdamat",
-        "pii_summary":   "🔒 Zaati Malomat Ki Chupayi",
-        "injection_warn":"⚠️ Khatarnak Command Block Ho Gayi",
-        "safe_msg":      "✅ Yeh message safe lagta hai. Koi bara khatra nahi mila.",
+        "scan_title":    "Shuk Wala Message, Link Paste Karein ya Screenshot Upload Karein",
+        "scan_btn":      "🔍 Check Karein",
+        "sample_title":  "Koi Sample Scam Test Karein",
+        "download_btn":  "⬇️ Evidence File Download Karein",
+        "risk_score":    "Total Risk Score",
+        "ml_score":      "ML Risk Chance",
+        "url_score":     "Link Risk Score",
+        "red_flags":     "🚩 Khatre Ki Nishaniyan",
+        "containment":   "🛡️ Ab Kya Karein (Safety Steps)",
+        "pii_summary":   "🔒 Aap Ki Private Details Hide Ki Gayi",
+        "injection_warn":"⚠️ Galat Command Block Kar Di Gayi",
+        "safe_msg":      "✅ Yeh message safe lag raha hai. Koi bara risk nahi mila.",
         "lang_en":       "English",
         "lang_ur":       "اردو",
         "lang_rom":      "Roman Urdu",
@@ -233,8 +260,8 @@ SAMPLE_SCAMS = {
         "اپنا CNIC 35201-1234567-9 اور OTP 4421 درج کریں ورنہ رقم ضائع ہو جائے گی۔",
         "ur"
     ),
-    "🇵🇰 BISP Spoof (Roman Ur)": (
-        "BISP Kafaalat: Aapka 9000 rupay ka inaim ready hai. Fauri tasdeeq ke liye "
+    "🇵🇰 BISP Spoof (Roman Urdu)": (
+        "BISP Kafaalat: Aapka 9000 rupay ka inam ready hai. Fori tasdeeq ke liye "
         "CNIC 42101-9876543-2 aur mobile number 03451234567 bhejein 8171 par. "
         "Warna payment cancel ho jayegi.",
         "roman_ur"
@@ -245,7 +272,7 @@ SAMPLE_SCAMS = {
         "0300-9999999 to avoid disconnection.",
         "en"
     ),
-    "💼 Job Scam (Roman Ur)": (
+    "💼 Job Scam (Roman Urdu)": (
         "Online job available: Ghar baithe 50,000 rupay kamayein. Registration ke liye "
         "2000 rupay JazzCash par 03121234567 ko bhejein. No experience needed. "
         "Ref: http://job-pk.xyz/register",
@@ -283,6 +310,7 @@ def _init_session():
         "admin_authenticated": False,
         "admin_user": None,
         "session_id": str(uuid.uuid4())[:12],
+        "ocr_text": "",
     }
     for k, v in defaults.items():
         if k not in st.session_state:
@@ -317,6 +345,162 @@ def _clear_login_attempts(username: str) -> None:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# MULTI-FORMAT REPORT GENERATORS (TXT / PDF / DOCX / PNG)
+# ─────────────────────────────────────────────────────────────────────────────
+def _build_pdf_bytes(text: str, case_ref: str) -> bytes:
+    """Generate a clean PDF report from the evidence packet text."""
+    pdf = FPDF()
+    pdf.set_auto_page_break(auto=True, margin=15)
+    pdf.add_page()
+    pdf.set_font("Helvetica", "B", 14)
+    pdf.cell(0, 10, f"FraudResponse Desk - Evidence Report ({case_ref})", ln=True)
+    pdf.ln(3)
+    pdf.set_font("Courier", size=9)
+    # Replace non-latin-1 chars safely so built-in PDF fonts never fail
+    safe_text = text.encode("latin-1", "replace").decode("latin-1")
+    for line in safe_text.splitlines():
+        wrapped = textwrap.wrap(line, width=95) if line.strip() else [""]
+        for wline in wrapped:
+            pdf.cell(0, 5, wline, ln=True)
+    return bytes(pdf.output())
+
+
+def _build_docx_bytes(text: str, case_ref: str) -> bytes:
+    """Generate a Word (.docx) report from the evidence packet text."""
+    doc = Document()
+    doc.add_heading(f"FraudResponse Desk — Evidence Report ({case_ref})", level=1)
+    doc.add_paragraph(
+        "Generated for personal records and official cybercrime reporting."
+    )
+    for line in text.splitlines():
+        doc.add_paragraph(line)
+    buf = io.BytesIO()
+    doc.save(buf)
+    buf.seek(0)
+    return buf.getvalue()
+
+
+def _build_png_bytes(text: str, case_ref: str, risk_level: str = "", score: float = None) -> bytes:
+    """Generate a clean PNG summary card image of the evidence packet."""
+    width = 1000
+    line_height = 24
+    padding = 36
+
+    lines = []
+    for raw_line in text.splitlines():
+        wrapped = textwrap.wrap(raw_line, width=95) if raw_line.strip() else [""]
+        lines.extend(wrapped)
+    # Keep image height reasonable
+    lines = lines[:75]
+
+    header_h = 95
+    height = header_h + padding * 2 + max(len(lines), 10) * line_height
+    img = Image.new("RGB", (width, height), "#FFFFFF")
+    draw = ImageDraw.Draw(img)
+
+    # Header bar
+    bar_color = "#C0392B" if (score is not None and score >= 50) else "#1A1A2E"
+    draw.rectangle([(0, 0), (width, header_h)], fill=bar_color)
+
+    try:
+        font_title = ImageFont.truetype("DejaVuSans-Bold.ttf", 26)
+        font_sub = ImageFont.truetype("DejaVuSans.ttf", 16)
+        font_body = ImageFont.truetype("DejaVuSansMono.ttf", 15)
+    except Exception:
+        font_title = ImageFont.load_default()
+        font_sub = font_title
+        font_body = font_title
+
+    draw.text((padding, 22), f"FraudResponse Desk  |  {case_ref}", fill="#FFFFFF", font=font_title)
+    subtitle = "Digital Fraud Evidence Report"
+    if risk_level and score is not None:
+        subtitle = f"Risk Level: {risk_level}   |   Score: {score:.1f}/100"
+    draw.text((padding, 60), subtitle, fill="#FDEBD0", font=font_sub)
+
+    y = header_h + padding
+    for line in lines:
+        draw.text((padding, y), line, fill="#1A1A2E", font=font_body)
+        y += line_height
+
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    buf.seek(0)
+    return buf.getvalue()
+
+
+def _render_download_buttons(text: str, case_ref: str, key_prefix: str, risk_level: str = "", score: float = None):
+    """Render TXT, PDF, DOCX, and PNG download buttons in a single neat row."""
+    c1, c2, c3, c4 = st.columns(4)
+    with c1:
+        st.download_button(
+            label="📄 TXT",
+            data=text.encode("utf-8"),
+            file_name=f"{case_ref}_evidence.txt",
+            mime="text/plain",
+            key=f"{key_prefix}_txt",
+            use_container_width=True,
+        )
+    with c2:
+        if HAS_FPDF:
+            st.download_button(
+                label="📕 PDF",
+                data=_build_pdf_bytes(text, case_ref),
+                file_name=f"{case_ref}_evidence.pdf",
+                mime="application/pdf",
+                key=f"{key_prefix}_pdf",
+                use_container_width=True,
+            )
+        else:
+            st.button("📕 PDF (install fpdf2)", disabled=True, key=f"{key_prefix}_pdf_na", use_container_width=True)
+    with c3:
+        if HAS_DOCX:
+            st.download_button(
+                label="📘 DOC (Word)",
+                data=_build_docx_bytes(text, case_ref),
+                file_name=f"{case_ref}_evidence.docx",
+                mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                key=f"{key_prefix}_docx",
+                use_container_width=True,
+            )
+        else:
+            st.button("📘 DOC (install python-docx)", disabled=True, key=f"{key_prefix}_doc_na", use_container_width=True)
+    with c4:
+        if HAS_PIL:
+            st.download_button(
+                label="🖼️ Image (PNG)",
+                data=_build_png_bytes(text, case_ref, risk_level=risk_level, score=score),
+                file_name=f"{case_ref}_evidence.png",
+                mime="image/png",
+                key=f"{key_prefix}_png",
+                use_container_width=True,
+            )
+        else:
+            st.button("🖼️ PNG (install pillow)", disabled=True, key=f"{key_prefix}_png_na", use_container_width=True)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# OCR HELPER (SCREENSHOT / IMAGE SCANNER)
+# ─────────────────────────────────────────────────────────────────────────────
+def _extract_text_from_image(uploaded_file) -> tuple[str, str]:
+    """Extract text from an uploaded screenshot/image using Tesseract OCR."""
+    if not HAS_PIL:
+        return "", "Pillow is not installed. Add `pillow` to requirements.txt."
+    if not HAS_TESSERACT:
+        return "", "pytesseract is not installed. Add `pytesseract` to requirements.txt."
+    try:
+        image = Image.open(uploaded_file).convert("RGB")
+        text = pytesseract.image_to_string(image)
+        return text.strip(), ""
+    except pytesseract.TesseractNotFoundError:
+        return "", (
+            "Tesseract OCR engine is not installed on this machine. "
+            "On Streamlit Community Cloud, add `tesseract-ocr` to `packages.txt` and redeploy."
+        )
+    except Exception as exc:
+        return "", f"Could not read text from image: {exc}"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # HELPERS
 # ─────────────────────────────────────────────────────────────────────────────
 def t(key: str) -> str:
@@ -348,8 +532,8 @@ def _gauge_chart(score: float, title: str) -> go.Figure:
     fig = go.Figure(go.Indicator(
         mode="gauge+number",
         value=score,
-        domain={"x": [0, 1], "y": [0, 1]},
-        title={"text": title, "font": {"size": 14, "color": "#1A1A2E"}},
+        domain={"x": [0, 1], "y": [0, 0.85]},
+        title={"text": title, "font": {"size": 15, "color": "#1A1A2E"}},
         number={"suffix": "/100", "font": {"size": 26, "color": color}},
         gauge={
             "axis": {"range": [0, 100], "tickwidth": 1, "tickcolor": "#555"},
@@ -371,8 +555,8 @@ def _gauge_chart(score: float, title: str) -> go.Figure:
         },
     ))
     fig.update_layout(
-        height=200,
-        margin=dict(l=20, r=20, t=30, b=10),
+        height=245,
+        margin=dict(l=20, r=20, t=55, b=10),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
     )
@@ -425,7 +609,7 @@ with col_lang2:
         st.session_state.language = "ur"
         st.rerun()
 with col_lang3:
-    if st.button("Roman Ur", use_container_width=True,
+    if st.button("Roman Urdu", use_container_width=True,
                  type="primary" if st.session_state.language == "roman_ur" else "secondary"):
         st.session_state.language = "roman_ur"
         st.rerun()
@@ -472,21 +656,49 @@ with tab1:
                     st.session_state["prefill_lang"] = lang
                     st.rerun()
 
+    # ── Screenshot / Image OCR Scanner ───────────────────────────────────
+    with st.expander("📸 Scan Screenshot / Image (OCR)", expanded=False):
+        st.caption("Upload or drag-and-drop a screenshot of an SMS, WhatsApp message, or email to extract text and check if it is a scam.")
+        uploaded_img = st.file_uploader(
+            "Upload screenshot / image",
+            type=["png", "jpg", "jpeg", "webp"],
+            label_visibility="collapsed",
+        )
+        if uploaded_img is not None:
+            col_img_prev, col_img_act = st.columns([1, 2])
+            with col_img_prev:
+                st.image(uploaded_img, caption="Uploaded Screenshot", use_container_width=True)
+            with col_img_act:
+                if st.button("🔎 Extract Text & Load into Scanner", type="primary", use_container_width=True):
+                    with st.spinner("Reading text from screenshot…"):
+                        extracted, err = _extract_text_from_image(uploaded_img)
+                    if err:
+                        st.error(err)
+                    elif not extracted:
+                        st.warning("No readable text found in this image. Try a clearer, brighter screenshot.")
+                    else:
+                        st.session_state["prefill_text"] = extracted[:2000]
+                        st.success("Text extracted! Review it below and click **Analyze for Fraud**.")
+                        st.rerun()
+
     # ── Text input ──────────────────────────────────────────────────────
     prefill = st.session_state.pop("prefill_text", "")
     prefill_lang = st.session_state.pop("prefill_lang", st.session_state.language)
     if prefill_lang != st.session_state.language:
         st.session_state.language = prefill_lang
 
+    placeholders = {
+        "en": "Paste suspicious SMS, WhatsApp message, email, or link here…",
+        "ur": "مشکوک SMS، WhatsApp پیغام، ای میل یا لنک یہاں چسپاں کریں…",
+        "roman_ur": "Shuk wala SMS, WhatsApp message, email ya link yahan paste karein…",
+    }
+
     user_input = st.text_area(
         label="Message Input",
         value=prefill,
         height=140,
         max_chars=2000,
-        placeholder=(
-            "Paste suspicious SMS, WhatsApp message, email, or link here…\n"
-            "مشکوک SMS، WhatsApp پیغام، ای میل یا لنک یہاں چسپاں کریں…"
-        ),
+        placeholder=placeholders.get(st.session_state.language, placeholders["en"]),
         label_visibility="collapsed",
     )
 
@@ -502,7 +714,7 @@ with tab1:
     # ── Run pipeline ─────────────────────────────────────────────────────
     if analyze_clicked:
         if not user_input.strip():
-            st.warning("Please paste a message to analyze.")
+            st.warning("Please paste a message or scan a screenshot first.")
         else:
             with st.spinner("🔍 Running 6-step fraud detection pipeline…"):
                 result = run_pipeline(
@@ -654,25 +866,21 @@ with tab1:
         if conf_exp:
             st.info(f"🤖 **AI Analysis:** {conf_exp}")
 
-        # ── Evidence packet download ─────────────────────────────────────
+        # ── Evidence packet multi-format download ────────────────────────
         st.markdown("---")
-        st.markdown("#### 📄 Complaint Evidence Packet")
-        col_dl, col_prev = st.columns([1, 3])
-        with col_dl:
-            st.download_button(
-                label=t("download_btn"),
-                data=evidence_pkt.encode("utf-8"),
-                file_name=f"{case_ref}_evidence.txt",
-                mime="text/plain",
-                type="primary",
-                use_container_width=True,
+        st.markdown("#### 📄 Download Complaint Evidence Packet")
+        _render_download_buttons(
+            text=evidence_pkt,
+            case_ref=case_ref,
+            key_prefix="scan_dl",
+            risk_level=risk_level,
+            score=hybrid_score,
+        )
+        with st.expander("👁️ Preview Evidence Packet"):
+            st.markdown(
+                f'<div class="evidence-box">{html.escape(evidence_pkt[:2000])}</div>',
+                unsafe_allow_html=True
             )
-        with col_prev:
-            with st.expander("👁️ Preview Evidence Packet"):
-                st.markdown(
-                    f'<div class="evidence-box">{html.escape(evidence_pkt[:2000])}</div>',
-                    unsafe_allow_html=True
-                )
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -688,7 +896,7 @@ with tab2:
         st.markdown('</div>', unsafe_allow_html=True)
     elif lang == "roman_ur":
         st.subheader("🚨 Panic Mode — Pehle 30 Minute")
-        st.markdown("Agar aap abhi fraud ka shikar hue hain, yeh iqdamat fauran uthayen:")
+        st.markdown("Agar aap ke saath abhi fraud hua hai, to foran yeh steps karein:")
     else:
         st.subheader("🚨 1-Click Panic Mode — First 30 Minutes")
         st.markdown(
@@ -733,7 +941,7 @@ with tab2:
             "icon": "🏦",
             "title": "STEP 1 — Freeze Your Bank / Wallet Account",
             "ur_title": "قدم 1 — بینک / والٹ فریز کریں",
-            "rom_title": "Step 1 — Bank / Wallet Freeze Karein",
+            "rom_title": "Step 1 — Bank ya Wallet Freeze Karein",
             "details": [
                 "📞 HBL: 111-111-425",
                 "📞 UBL: 111-825-888",
@@ -751,7 +959,7 @@ with tab2:
             "icon": "📲",
             "title": "STEP 2 — Block Your SIM / Telco Account",
             "ur_title": "قدم 2 — اپنا سم بلاک کریں",
-            "rom_title": "Step 2 — SIM Block Karein",
+            "rom_title": "Step 2 — Apna SIM Block Karein",
             "details": [
                 "📞 Jazz: 111",
                 "📞 Telenor: 345",
@@ -767,7 +975,7 @@ with tab2:
             "icon": "🔐",
             "title": "STEP 3 — Device & Account Lockdown",
             "ur_title": "قدم 3 — آلہ اور اکاؤنٹ لاک کریں",
-            "rom_title": "Step 3 — Device aur Account Lock Karein",
+            "rom_title": "Step 3 — Phone aur Account Lock Karein",
             "details": [
                 "🔑 Change all banking app PINs and passwords immediately",
                 "📱 Enable 2FA on all financial apps",
@@ -782,7 +990,7 @@ with tab2:
             "icon": "🏛️",
             "title": "STEP 4 — File PTA Complaint",
             "ur_title": "قدم 4 — پی ٹی اے میں شکایت درج کریں",
-            "rom_title": "Step 4 — PTA Complaint Darj Karein",
+            "rom_title": "Step 4 — PTA Complaint Karein",
             "details": [
                 "🌐 Portal: complaints.pta.gov.pk",
                 "📞 Helpline: 0800-55055 (toll-free, 24/7)",
@@ -860,7 +1068,7 @@ with tab2:
         </div>
         """, unsafe_allow_html=True)
 
-    # ── Emergency incident packet download ───────────────────────────────
+    # ── Emergency incident packet multi-format download ──────────────────
     if "panic_case_ref" in st.session_state:
         pcase = st.session_state["panic_case_ref"]
         completed = [s["title"] for s in PANIC_STEPS
@@ -876,10 +1084,10 @@ Case Reference : {pcase}
 Generated At   : {ts} UTC
 
 COMPLETED STEPS:
-{chr(10).join('  ✅ ' + s for s in completed) or '  None yet'}
+{chr(10).join('  [DONE] ' + s for s in completed) or '  None yet'}
 
 PENDING STEPS:
-{chr(10).join('  ⏳ ' + s for s in pending) or '  All done!'}
+{chr(10).join('  [PENDING] ' + s for s in pending) or '  All done!'}
 
 EMERGENCY CONTACTS:
   HBL: 111-111-425  |  UBL: 111-825-888
@@ -891,12 +1099,11 @@ EMERGENCY CONTACTS:
 This packet is for your personal records and law enforcement use.
 FraudResponse Desk — Built for Pakistan
 """
-        st.download_button(
-            label="⬇️ Download Emergency Incident Packet",
-            data=panic_packet.encode("utf-8"),
-            file_name=f"{pcase}_emergency.txt",
-            mime="text/plain",
-            type="primary",
+        st.markdown("#### ⬇️ Download Emergency Incident Packet")
+        _render_download_buttons(
+            text=panic_packet,
+            case_ref=pcase,
+            key_prefix="panic_dl",
         )
 
 
@@ -970,11 +1177,13 @@ with tab3:
                 """, unsafe_allow_html=True)
 
                 if incident.get("evidence_packet"):
-                    st.download_button(
-                        label="⬇️ Re-download Evidence Packet",
-                        data=incident["evidence_packet"].encode("utf-8"),
-                        file_name=f"{clean_ref}_evidence.txt",
-                        mime="text/plain",
+                    st.markdown("#### ⬇️ Re-download Evidence Packet")
+                    _render_download_buttons(
+                        text=incident["evidence_packet"],
+                        case_ref=clean_ref,
+                        key_prefix=f"track_dl_{clean_ref}",
+                        risk_level=risk,
+                        score=score,
                     )
             else:
                 st.error(
@@ -1254,7 +1463,7 @@ st.markdown("---")
 st.markdown("""
 <div style="text-align:center; color:#888; font-size:0.82rem; padding:10px 0;">
   <strong>FraudResponse Desk</strong> — Built for Pakistan 🇵🇰 |
-  Team: Bhavita Bhanani, Muhammad Sufyan, Sheeza Waqar, Ahmed Mujtaba |
+  Team: Bhavita Bhanani, Muhammad Sufyan, Sheeza Waqar, Ahmed Mujtaba, Muhammad Mubashar |
   Security-by-Design · Zero PII to Cloud · 100% Free Stack<br>
   ⚠️ <em>For educational and personal protection use. Not a substitute for official law enforcement reporting.</em>
 </div>
